@@ -2007,4 +2007,14 @@ if (!paused && 'IntersectionObserver' in window) {
   document.querySelectorAll('#dataExplorer .kpis strong').forEach(node => kpiObserver.observe(node));
 }
 
-</script></body></html>
+</script>
+<style id="fix-g1-chart-detail-tooltip">
+/* Gráfico 1: aplicar también al detalle de la segunda barra */
+#dataExplorer #g1 .baritem:hover .tip,
+#dataExplorer #g1 .baritem:focus .tip {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #aeb3bd !important;
+}
+</style>
+</body></html>
