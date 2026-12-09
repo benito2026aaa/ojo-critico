@@ -1752,12 +1752,18 @@ window.ocSelectUgel=function(group,event){
 };
 // Delegación de eventos: el mapa se inserta dinámicamente con innerHTML.
  // No depender de onclick inline, que puede ser bloqueado por la política CSP del sitio.
-document.addEventListener('click',e=>{
- const group=e.target instanceof Element?e.target.closest('#dataExplorer .ugel-zone[data-ugel], #dataExplorer .map-label[data-ugel]'):null;
+// Capturar el clic en fase capture para que ningún manejador de la página
+// lo intercepte antes de llegar al documento. Incluye las formas y rótulos SVG.
+document.addEventListener('click',function(e){
+ const target=e.target;
+ const group=target && typeof target.closest==='function'
+   ? target.closest('#dataExplorer [data-ugel].ugel-zone, #dataExplorer [data-ugel].map-label')
+   : null;
  if(!group)return;
  e.preventDefault();
+ e.stopPropagation();
  window.ocSelectUgel(group,e);
-});
+},true);
 document.addEventListener('keydown',e=>{
  const group=e.target instanceof Element?e.target.closest('#dataExplorer .ugel-zone[data-ugel], #dataExplorer .map-label[data-ugel]'):null;
  if(group&&(e.key==='Enter'||e.key===' ')){e.preventDefault();window.ocSelectUgel(group,e);}
