@@ -1696,6 +1696,35 @@ html.paused .section-top h2:after{transform:scaleX(1)}
   #dataExplorer #g2 .tabs{display:flex;flex-wrap:wrap;gap:6px !important}
   #dataExplorer #g2 .tabs button{font-size:10px !important;padding:8px 9px !important}
 }
+
+/* Gráficos 3 y 4 en una misma fila horizontal */
+@media(min-width:1101px){
+  #dataExplorer #content > #g3,
+  #dataExplorer #content > #g4{
+    grid-column:auto !important;
+    min-width:0 !important;
+    margin:24px 0 !important;
+    padding:22px 20px !important;
+  }
+  #dataExplorer #g3 .sectionhead,
+  #dataExplorer #g4 .sectionhead{
+    gap:12px !important;
+    margin-bottom:18px !important;
+  }
+  #dataExplorer #g3 .sectionhead h2,
+  #dataExplorer #g4 .sectionhead h2{
+    font-size:clamp(19px,1.55vw,24px) !important;
+  }
+  #dataExplorer #g4 .tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px !important;
+  }
+  #dataExplorer #g4 .tabs button{
+    font-size:10px !important;
+    padding:8px 9px !important;
+  }
+}
 </style>
 
 </head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i aria-hidden="true"><svg viewBox="0 0 32 22" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2 11C5.6 5.8 10.3 3.2 16 3.2S26.4 5.8 30 11c-3.6 5.2-8.3 7.8-14 7.8S5.6 16.2 2 11Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="11" r="4.1" fill="currentColor"/><circle cx="17.4" cy="9.7" r="1.15" fill="#f6f4ec"/></svg></i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div> <h1>¿Cuándo el colegio <span>deja de ser seguro?</span></h1><p class="slogan">Violencia entre adolescentes: Las alertas que Lima todavía no está escuchando</p></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
