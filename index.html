@@ -1530,7 +1530,139 @@ h2, .section-top h2 {
   .scrolling-ticker-inner { padding: 0 20px; justify-content: flex-start; gap: 10px 14px !important; }
   .interview-main { padding: 24px 20px !important; }
   .person-tabs { gap: 16px !important; }
-}</style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/></head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i>◉</i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div><div class="eyebrow reveal">ESPECIAL MULTIMEDIA · EDUCACIÓN Y CONVIVENCIA</div><h1>Ojo<br/><span>Crítico</span><span aria-hidden="true" class="brand-period">.</span></h1><p class="slogan">Mirar de frente lo que otros callan</p><p class="hero-desc reveal">Detrás de cada registro hay una experiencia que merece ser escuchada. Explora historias, preguntas y datos sobre la violencia escolar en Lima.</p></div><div class="art"><img alt="Aula de colegio público en Lima al atardecer. Investigación Ojo Crítico." class="scene-photo" decoding="async" height="675" src="img/hero-investigacion.jpg" width="1200"/><div class="art-label">FOTOPERIODISMO DOCUMENTAL · ARCHIVO EDITORIAL</div><span class="art-stamp">LIMA · 2026</span></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
+}</style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/><style id="ojo-editorial-redesign">
+/* OJO CRÍTICO — rediseño editorial 2026. Se conserva la paleta original. */
+:root{
+ --bg:#101115;--ink:#f2f0ec;--red:#ff4857;--lime:#f24b59;--line:#36373f;
+ --paper:#17181d;--muted:#aaa9b3;--soft:#24252c;
+}
+html{scroll-padding-top:92px}
+body{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-size:15px;line-height:1.7;background:var(--bg);color:var(--ink);letter-spacing:0}
+.wrap{width:min(100% - 64px,1160px);max-width:1160px;padding:0;margin-inline:auto}
+.banner{display:none}
+.progress{height:2px;background:var(--red)}
+header{background:rgba(16,17,21,.96);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff16}
+.head{height:76px;gap:32px}
+.logo{font-family:"Newsreader",Georgia,serif;font-size:32px;letter-spacing:-1.5px;font-weight:700}
+.logo i{font-size:17px;color:var(--red);margin-right:7px}
+.logo span{color:var(--red)}
+nav.site-nav{gap:30px;font-size:11px;font-weight:600;letter-spacing:.04em}
+nav.site-nav a{color:#c7c5cc;transition:color .2s}
+nav.site-nav a:hover,nav.site-nav a.current{color:#fff}
+.motion{border-radius:2px}
+main{overflow:hidden}
+.hero{padding:82px 0 76px;grid-template-columns:1fr .92fr;gap:8%;align-items:center;min-height:570px}
+.hero .eyebrow,.eyebrow{font-size:10px;letter-spacing:.17em;color:#ff7781;font-weight:700}
+h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(64px,7.2vw,100px);font-weight:500;line-height:.91;letter-spacing:-.055em;text-transform:none;margin:24px 0 16px}
+h1>span{color:var(--red)}
+h1 .brand-period{color:var(--ink)}
+.slogan{font-family:"Newsreader",Georgia,serif;font-size:clamp(22px,2.4vw,31px);line-height:1.25;color:#f2d5da;margin:0 0 20px;max-width:440px}
+.hero-desc,.lead{font-size:14px;line-height:1.85;color:#c1bfc6;max-width:450px}
+.art{height:440px;min-height:0;border-radius:0;background:#202127;border:1px solid #ffffff20;box-shadow:none;position:relative}
+.art .scene-photo{object-position:center 38%;filter:saturate(.78)}
+.art:after{background:linear-gradient(0deg,#101115d9,transparent 48%);z-index:1}
+.art-label{font-size:9px;letter-spacing:.12em;bottom:18px;left:18px;background:transparent}
+.art-stamp{z-index:2;position:absolute;top:18px;right:18px;padding:6px 9px;background:#101115c9;color:#f2f0ec;font-size:9px;letter-spacing:.14em}
+.scrolling-ticker{border-block:1px solid #ffffff25;background:#15161b;color:#d7d4da;overflow:hidden}
+.scrolling-ticker-inner{font-size:9px;letter-spacing:.18em;padding:13px 0;gap:34px}
+.scrolling-ticker-inner b{color:var(--red)}
+.section{padding:84px 0}
+.section-top{align-items:end;margin-bottom:38px;border-bottom:1px solid #ffffff26;padding-bottom:22px}
+h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(38px,4.2vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0}
+h2 em{font-weight:400;color:#ff7b86}
+.section-top p{font-size:12px;line-height:1.8;color:#b7b5bf;max-width:350px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.film{background:transparent;border:0;border-bottom:1px solid #ffffff38;border-radius:0;overflow:visible}
+.poster{height:auto;aspect-ratio:1.38/1;min-height:0;padding:0;background:#202127;position:relative;overflow:hidden}
+.poster:after{background:linear-gradient(0deg,#08090dc9,transparent 55%);z-index:1}
+.poster .scene-photo{filter:saturate(.82);transition:transform .6s ease,filter .6s ease}
+.film:hover .poster .scene-photo{transform:scale(1.035);filter:saturate(1)}
+.poster .num{position:absolute;left:14px;top:14px;background:#101115d9;border:0;border-left:2px solid var(--red);font-size:8px;letter-spacing:.13em;padding:6px 9px}
+.play,.green .play{width:42px;height:42px;right:15px;bottom:15px;background:var(--red);box-shadow:none;border:0}
+.film-body{padding:19px 0 23px}
+.film .tag{font-size:9px;letter-spacing:.13em;color:#ff7d88}
+.film h3{font-family:"Newsreader",Georgia,serif;font-size:25px;line-height:1.13;font-weight:500;letter-spacing:-.02em;margin:9px 0}
+.film p{font-size:12px;line-height:1.8;color:#b9b7c0}
+.film .mini{font-size:10px;color:#85838e}
+.explainer{background:transparent;border:1px solid #ffffff30;border-left:3px solid var(--red);border-radius:0;padding:22px 25px;margin-top:36px}
+.explainer strong{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:500}
+.explainer p{color:#bcb9c3}
+.steps span{border-radius:0;border-color:#5e5059;font-size:10px}
+.interview-section{background:#17181d;border-block:1px solid #ffffff20}
+.interview-section .section{padding:84px 0}
+.interview{grid-template-columns:.82fr 1.18fr;background:transparent;border:1px solid #ffffff30;border-radius:0}
+.interview-art{background:#202127;min-height:390px;padding:32px;border-right:1px solid #ffffff22}
+.interview-art h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1.03;letter-spacing:-.03em}
+.quote{font-size:190px;color:#ff4857;opacity:.28}
+.interview-main{padding:32px 36px}
+.person-tabs{gap:22px;border-bottom:1px solid #ffffff25}
+.person-tabs button{font-size:11px}
+.person-tabs button[aria-pressed=true]{border-color:var(--red)}
+.format{border-radius:0;background:#272830}
+.format button{font-size:11px;border-radius:0}
+.format button[aria-pressed=true]{background:var(--red)}
+details{border-color:#ffffff25}
+summary{font-size:13px}
+details p{font-size:12px;line-height:1.8;color:#c0bdc7}
+.videohold{border-radius:0;background:#111217;border:1px solid #ffffff25}
+.data{background:#101115;padding:84px 0;border-bottom:1px solid #ffffff22}
+.data .section-top{border:0;padding:0;margin-bottom:18px}
+.data .section-top p{color:#b7b5bf}
+.source-chip{display:inline-block;border:1px solid #ffffff35;padding:6px 10px;font-size:9px;letter-spacing:.13em;color:#e1dce2}
+.data-intro{max-width:760px;color:#c2bec8;font-size:13px;line-height:1.85}
+.data-index{display:flex;flex-wrap:wrap;gap:0;margin:28px 0 34px;border-block:1px solid #ffffff25;padding:0}
+.data-index a{font-size:10px;padding:12px 17px 12px 0;margin-right:20px;border:0;color:#d4cfd7}
+.data-index a:hover{color:#ff7b86}
+#dataExplorer{font-family:"Plus Jakarta Sans",Arial,sans-serif}
+#dataExplorer .wrap{width:100%;max-width:none;padding:0}
+#dataExplorer header{background:transparent;backdrop-filter:none;border:0}
+#dataExplorer .toolbar{background:#191a20;border:1px solid #ffffff28;border-radius:0}
+#dataExplorer .kpis>div{background:#191a20;border:1px solid #ffffff28;border-radius:0}
+#dataExplorer .kpis strong{color:#ff7b86}
+#dataExplorer .card,#dataExplorer .panel,#dataExplorer .chart-card{border-radius:0!important;box-shadow:none!important}
+#dataExplorer button,#dataExplorer select{border-radius:0}
+#dataExplorer .analysis{border-left:2px solid var(--red);border-radius:0}
+#dataExplorer .source{color:#aaa6b1}
+.closing{padding:76px 0;gap:10%;border-top:1px solid #ffffff22}
+.closing h2{max-width:540px}
+.closing p{font-size:13px;line-height:1.9;color:#bdb9c3}
+.site-footer{border-top:1px solid #ffffff28;background:#0d0e12;padding:45px 0 32px}
+.site-footer .footer-row{display:grid;grid-template-columns:1.2fr .8fr;gap:10%;align-items:start}
+.site-footer .logo{font-size:29px}
+.site-footer a:hover{color:#ff7b86!important}
+.site-footer p{max-width:440px}
+footer{border-color:#ffffff25;color:#aaa6b1}
+.reveal,.js .reveal,.js .reveal.visible{opacity:1;transform:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+@media(max-width:800px){
+ .wrap{width:calc(100% - 40px);padding:0}
+ .head{height:auto;min-height:72px;padding:12px 0;gap:10px}
+ .logo{font-size:28px}
+ nav.site-nav{width:100%;order:3;justify-content:space-between;gap:8px;padding:8px 0 2px;font-size:10px}
+ .hero{grid-template-columns:1fr;gap:28px;padding:54px 0 48px;min-height:0}
+ h1{font-size:clamp(65px,17vw,88px);letter-spacing:-.05em}
+ .slogan{font-size:25px}
+ .art{height:auto;aspect-ratio:1.18/1;min-height:0}
+ .section,.data{padding:58px 0}
+ .section-top{display:block;margin-bottom:26px}
+ .section-top p{margin-top:16px}
+ .cards{grid-template-columns:1fr;gap:28px}
+ .poster{aspect-ratio:1.55/1}
+ .film h3{font-size:27px}
+ .interview-section .section{padding:58px 0}
+ .interview{grid-template-columns:1fr}
+ .interview-art{min-height:235px;border-right:0;border-bottom:1px solid #ffffff22}
+ .interview-main{padding:24px 20px}
+ .dashboard{grid-template-columns:1fr}
+ .metric{border-right:0;border-bottom:1px solid #ffffff28;padding:0 0 20px}
+ .big{font-size:70px}
+ .data-index{gap:4px 0}
+ .data-index a{margin-right:15px;padding:10px 0}
+ .closing{grid-template-columns:1fr;gap:16px;padding:55px 0}
+ .site-footer .footer-row{grid-template-columns:1fr;gap:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i>◉</i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div><div class="eyebrow reveal">ESPECIAL MULTIMEDIA · EDUCACIÓN Y CONVIVENCIA</div><h1>Ojo<br/><span>Crítico</span><span aria-hidden="true" class="brand-period">.</span></h1><p class="slogan">Mirar de frente lo que otros callan</p><p class="hero-desc reveal">Detrás de cada registro hay una experiencia que merece ser escuchada. Explora historias, preguntas y datos sobre la violencia escolar en Lima.</p></div><div class="art"><img alt="Aula de colegio público en Lima al atardecer. Investigación Ojo Crítico." class="scene-photo" decoding="async" height="675" src="img/hero-investigacion.jpg" width="1200"/><div class="art-label">FOTOPERIODISMO DOCUMENTAL · ARCHIVO EDITORIAL</div><span class="art-stamp">LIMA · 2026</span></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
 <article class="film reveal"><div class="poster"><img alt="Fachada del Liceo Naval Almirante Guise." class="scene-photo" decoding="async" loading="lazy" height="1200" src="img/reportaje-caso-guise.jpg" width="1800"/><span class="num">VIDEORREPORTAJE 01</span><button aria-label="Ver introducción: El caso que nos obliga a mirar." class="play" data-story="0">▶</button></div><div class="film-body"><span class="tag">Un caso para mirar de frente</span><h3>El caso que nos obliga a mirar.</h3><p>Una mirada al caso que plantea preguntas sobre la violencia escolar y la respuesta de la comunidad educativa.</p><p class="mini">Fotografía proporcionada para el reportaje</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un aula y estudiantes, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-aula.jpg" width="1376"/><span class="num">VIDEORREPORTAJE 02</span><button aria-label="Ver introducción: ¿Qué está ocurriendo dentro de las escuelas?" class="play" data-story="1">▶</button></div><div class="film-body"><span class="tag">Dentro de las escuelas</span><h3>¿Qué está ocurriendo dentro de las escuelas?</h3><p>Una mirada a la convivencia escolar y a las situaciones de violencia que ocurren en los colegios.</p><p class="mini">Imagen referencial · Generada con IA</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un patio escolar, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-institucional.jpg" width="1376"/><span class="num">VIDEORREPORTAJE 03</span><button aria-label="Ver introducción: ¿Estamos previniendo o simplemente reaccionando?" class="play" data-story="2">▶</button></div><div class="film-body"><span class="tag">Prevención y respuesta</span><h3>¿Estamos previniendo o simplemente reaccionando?</h3><p>Las acciones de la comunidad educativa frente a la violencia escolar: prevención, atención y respuesta.</p><p class="mini">Imagen referencial · Generada con IA</p></div></article></div></section></div>
