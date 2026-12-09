@@ -1748,7 +1748,7 @@ function interview(){
  if(i.pending){
  q('interview-content').innerHTML='<div class="videohold"><strong>Entrevista pendiente</strong><p>Próximamente incorporaremos la entrevista a la psicóloga.</p></div>';
  }else if(format==='text'){
- q('interview-content').innerHTML='<p class="tag">'+i.label+'</p><p>'+i.intro+'</p>'+i.questions.map((x,n)=>'<details'+(n===0?' open':'')+'><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('');
+ q('interview-content').innerHTML='<p class="tag">'+i.label+'</p><p>'+i.intro+'</p>'+i.questions.map((x,n)=>'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>').join('');
  }else{
  q('interview-content').innerHTML='<p class="tag">'+i.label+' · Entrevista en dos partes</p>'+i.videos.map((id,n)=>'<section class="interview-video"><h4>Parte '+(n+1)+'</h4><iframe src="https://drive.google.com/file/d/'+id+'/preview" title="'+i.label+' — Parte '+(n+1)+'" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></section>').join('');
  }
