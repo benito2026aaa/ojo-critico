@@ -1530,7 +1530,50 @@ h2, .section-top h2 {
   .scrolling-ticker-inner { padding: 0 20px; justify-content: flex-start; gap: 10px 14px !important; }
   .interview-main { padding: 24px 20px !important; }
   .person-tabs { gap: 16px !important; }
-}</style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/></head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i>◉</i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div><div class="eyebrow reveal">ESPECIAL MULTIMEDIA · EDUCACIÓN Y CONVIVENCIA</div><h1>Ojo<br/><span>Crítico</span><span aria-hidden="true" class="brand-period">.</span></h1><p class="slogan">Mirar de frente lo que otros callan</p><p class="hero-desc reveal">Detrás de cada registro hay una experiencia que merece ser escuchada. Explora historias, preguntas y datos sobre la violencia escolar en Lima.</p></div><div class="art"><img alt="Aula de colegio público en Lima al atardecer. Investigación Ojo Crítico." class="scene-photo" decoding="async" height="675" src="img/hero-investigacion.jpg" width="1200"/><div class="art-label">FOTOPERIODISMO DOCUMENTAL · ARCHIVO EDITORIAL</div><span class="art-stamp">LIMA · 2026</span></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
+}
+/* Ojo Crítico · capa de motion editorial */
+.js .reveal{opacity:0!important;transform:translate3d(0,28px,0)!important;filter:blur(3px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease!important;will-change:opacity,transform}
+.js .reveal.visible{opacity:1!important;transform:translate3d(0,0,0)!important;filter:blur(0)!important}
+.hero h1{animation:oc-title-arrive .95s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span:not(.brand-period){display:inline-block;animation:oc-word-arrive 1.1s .12s cubic-bezier(.16,1,.3,1) both}
+.hero .slogan{animation:oc-fade-up .8s .32s both}
+.art{isolation:isolate}
+.art .scene-photo{transform:scale(1.035);animation:oc-photo-breathe 18s ease-in-out infinite alternate;will-change:transform}
+.art:after{content:"";position:absolute;z-index:2;left:0;right:0;top:-15%;height:1px;background:linear-gradient(90deg,transparent,#fff9,transparent);box-shadow:0 0 22px 3px #fff5;animation:oc-scan 8s ease-in-out infinite;pointer-events:none}
+.art-stamp{animation:oc-stamp-in .8s .5s both}
+.scrolling-ticker-inner{will-change:transform}
+.section-top h2:after{content:"";display:block;width:64px;height:3px;background:var(--red);margin-top:15px;transform:scaleX(0);transform-origin:left;transition:transform .8s .2s cubic-bezier(.2,.8,.2,1)}
+.section-top.visible h2:after{transform:scaleX(1)}
+.film{transform:translateY(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.film:hover{transform:translateY(-9px)}
+.film .play{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s}
+.film:hover .play{transform:scale(1.12) rotate(-8deg)}
+.interview-art .quote{animation:oc-quote-drift 7s ease-in-out infinite}
+.person-tabs button,.format button,.data-index a{transition:color .25s,background .25s,border-color .25s,transform .25s}
+.person-tabs button:hover,.data-index a:hover{transform:translateY(-2px)}
+#dataExplorer .kpis>div{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+#dataExplorer .kpis>div:hover{transform:translateY(-5px);box-shadow:0 14px 30px #0002}
+#dataExplorer .kpis strong{display:inline-block}
+#dataExplorer .card .sectionhead .index{transition:transform .4s,color .4s}
+#dataExplorer .card.in-view .sectionhead .index{animation:oc-index-pop .65s cubic-bezier(.16,1,.3,1) both}
+#dataExplorer .map-layout{transform-origin:center;animation:oc-map-arrive 1.1s both}
+#dataExplorer .ugel-zone{transition:filter .25s,opacity .25s,transform .25s;transform-box:fill-box;transform-origin:center}
+#dataExplorer .ugel-zone:hover{filter:brightness(1.13);transform:scale(1.025)}
+html.paused .art .scene-photo,html.paused .art:after,html.paused .hero h1,html.paused .hero h1 span,html.paused .hero .slogan,html.paused .art-stamp,html.paused .interview-art .quote{animation-play-state:paused!important}
+html.paused .section-top h2:after{transform:scaleX(1)}
+@keyframes oc-title-arrive{from{opacity:0;transform:translateY(24px);letter-spacing:-.08em}to{opacity:1;transform:none}}
+@keyframes oc-word-arrive{from{opacity:0;transform:translateY(35px) skewY(3deg);clip-path:inset(0 0 100%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes oc-fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes oc-photo-breathe{from{transform:scale(1.035) translateX(-.4%)}to{transform:scale(1.12) translateX(.7%)}}
+@keyframes oc-scan{0%,100%{top:-15%;opacity:0}15%,80%{opacity:.65}55%{top:110%}}
+@keyframes oc-stamp-in{from{opacity:0;transform:translateY(-10px) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes oc-quote-drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-3deg)}}
+@keyframes oc-index-pop{from{opacity:.2;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@keyframes oc-map-arrive{from{opacity:.45;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@media(max-width:800px){.art:after{animation-duration:11s}.film:hover{transform:none}#dataExplorer .kpis>div:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .reveal.visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.hero h1,.hero h1 span,.hero .slogan,.art .scene-photo,.art:after,.art-stamp,.interview-art .quote{animation:none!important}.section-top h2:after{transform:scaleX(1);transition:none}}
+
+</style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/></head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i>◉</i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div><div class="eyebrow reveal">ESPECIAL MULTIMEDIA · EDUCACIÓN Y CONVIVENCIA</div><h1>Ojo<br/><span>Crítico</span><span aria-hidden="true" class="brand-period">.</span></h1><p class="slogan">Mirar de frente lo que otros callan</p><p class="hero-desc reveal">Detrás de cada registro hay una experiencia que merece ser escuchada. Explora historias, preguntas y datos sobre la violencia escolar en Lima.</p></div><div class="art"><img alt="Aula de colegio público en Lima al atardecer. Investigación Ojo Crítico." class="scene-photo" decoding="async" height="675" src="img/hero-investigacion.jpg" width="1200"/><div class="art-label">FOTOPERIODISMO DOCUMENTAL · ARCHIVO EDITORIAL</div><span class="art-stamp">LIMA · 2026</span></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
 <article class="film reveal"><div class="poster"><img alt="Fachada del Liceo Naval Almirante Guise." class="scene-photo" decoding="async" loading="lazy" height="1200" src="img/reportaje-caso-guise.jpg" width="1800"/><span class="num">VIDEORREPORTAJE 01</span><button aria-label="Ver introducción: El caso que nos obliga a mirar." class="play" data-story="0">▶</button></div><div class="film-body"><span class="tag">Un caso para mirar de frente</span><h3>El caso que nos obliga a mirar.</h3><p>Una mirada al caso que plantea preguntas sobre la violencia escolar y la respuesta de la comunidad educativa.</p><p class="mini">Fotografía proporcionada para el reportaje</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un aula y estudiantes, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-aula.jpg" width="1376"/><span class="num">VIDEORREPORTAJE 02</span><button aria-label="Ver introducción: ¿Qué está ocurriendo dentro de las escuelas?" class="play" data-story="1">▶</button></div><div class="film-body"><span class="tag">Dentro de las escuelas</span><h3>¿Qué está ocurriendo dentro de las escuelas?</h3><p>Una mirada a la convivencia escolar y a las situaciones de violencia que ocurren en los colegios.</p><p class="mini">Imagen referencial · Generada con IA</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un patio escolar, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-institucional.jpg" width="1376"/><span class="num">VIDEORREPORTAJE 03</span><button aria-label="Ver introducción: ¿Estamos previniendo o simplemente reaccionando?" class="play" data-story="2">▶</button></div><div class="film-body"><span class="tag">Prevención y respuesta</span><h3>¿Estamos previniendo o simplemente reaccionando?</h3><p>Las acciones de la comunidad educativa frente a la violencia escolar: prevención, atención y respuesta.</p><p class="mini">Imagen referencial · Generada con IA</p></div></article></div></section></div>
@@ -1712,4 +1755,39 @@ if (backToTopBtn) {
   backToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-}</script></body></html>
+}
+
+// Motion editorial: contadores de portada al entrar en pantalla.
+if (!paused && 'IntersectionObserver' in window) {
+  const kpiObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const node = entry.target;
+      const raw = node.textContent.trim();
+      const clean = raw.replace(/\./g, '').replace(',', '.').replace(/[^0-9.]/g, '');
+      const target = Number(clean);
+      if (Number.isFinite(target) && target > 0) {
+        const suffix = raw.replace(/[0-9.,\s]/g, '');
+        const decimals = raw.includes(',') ? 1 : 0;
+        const start = performance.now();
+        const duration = 1350;
+        const tick = now => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 4);
+          const value = target * eased;
+          const formatted = decimals
+            ? value.toLocaleString('es-PE', {minimumFractionDigits:1,maximumFractionDigits:1})
+            : Math.round(value).toLocaleString('es-PE');
+          node.textContent = formatted + (suffix ? ' ' + suffix : '');
+          if (p < 1) requestAnimationFrame(tick);
+          else node.textContent = raw;
+        };
+        requestAnimationFrame(tick);
+      }
+      kpiObserver.unobserve(node);
+    });
+  }, {threshold:.65});
+  document.querySelectorAll('#dataExplorer .kpis strong').forEach(node => kpiObserver.observe(node));
+}
+
+</script></body></html>
