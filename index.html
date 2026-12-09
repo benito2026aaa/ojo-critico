@@ -948,7 +948,47 @@ footer .logo {
 }
 
 .interview-video{margin:18px 0 28px}.interview-video h4{margin:0 0 10px}.interview-video iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:5px;background:#08090c}.interview-video a{display:inline-block;margin-top:10px;font-size:12px;color:#ff8790;text-decoration:underline}
-</style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/></head><body><div class="progress" id="progress"></div><div class="banner">OJO CRÍTICO / ESPECIAL MULTIMEDIA  ·  LIMA METROPOLITANA 2026  ·  INVESTIGACIÓN ESPECIAL</div><header><div class="wrap head"><a class="logo" href="#inicio"><i>◉</i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div><div class="eyebrow reveal">ESPECIAL MULTIMEDIA · EDUCACIÓN Y CONVIVENCIA</div><h1>Ojo<br/><span>Crítico</span><span aria-hidden="true" class="brand-period">.</span></h1><p class="slogan">Mirar de frente lo que otros callan</p><p class="hero-desc reveal">Detrás de cada registro hay una experiencia que merece ser escuchada. Explora historias, preguntas y datos sobre la violencia escolar en Lima.</p><div class="hero-actions reveal"><a class="button" href="#datos">Explorar las cifras <span aria-hidden="true">↗</span></a><a class="hero-outline" href="#reportajes">Conocer las historias</a></div></div><div class="art"><img alt="Aula de colegio público en Lima al atardecer. Investigación Ojo Crítico." class="scene-photo" decoding="async" height="675" src="img/hero-investigacion.jpg" width="1200"/><div class="art-label">FOTOPERIODISMO DOCUMENTAL · ARCHIVO EDITORIAL</div><span class="art-stamp">LIMA · 2026</span></div></section><div class="route"><a href="#reportajes"><b>01</b><div><strong>Mira las historias</strong><small>Tres reportajes cortos</small></div></a><a href="#entrevistas"><b>02</b><div><strong>Escucha las voces</strong><small>Lee o mira las entrevistas</small></div></a><a href="#datos"><b>03</b><div><strong>Comprende los datos</strong><small>Explora los gráficos</small></div></a></div><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><div class="eyebrow">01 / Tres miradas, un problema</div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
+
+/* 10. Botón volver arriba */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 18, 21, 0.12);
+  background: var(--accent-red, #D92534);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(17, 18, 21, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.back-to-top:hover {
+  background: #B91C2A;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(217, 37, 52, 0.32);
+}
+.back-to-top:active {
+  transform: translateY(0);
+}
+@media (max-width: 600px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+@media print {
+  .back-to-top {
+    display: none !important;
+  }
+}</style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/></head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i>◉</i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div><div class="eyebrow reveal">ESPECIAL MULTIMEDIA · EDUCACIÓN Y CONVIVENCIA</div><h1>Ojo<br/><span>Crítico</span><span aria-hidden="true" class="brand-period">.</span></h1><p class="slogan">Mirar de frente lo que otros callan</p><p class="hero-desc reveal">Detrás de cada registro hay una experiencia que merece ser escuchada. Explora historias, preguntas y datos sobre la violencia escolar en Lima.</p></div><div class="art"><img alt="Aula de colegio público en Lima al atardecer. Investigación Ojo Crítico." class="scene-photo" decoding="async" height="675" src="img/hero-investigacion.jpg" width="1200"/><div class="art-label">FOTOPERIODISMO DOCUMENTAL · ARCHIVO EDITORIAL</div><span class="art-stamp">LIMA · 2026</span></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><div class="eyebrow">01 / Tres miradas, un problema</div><h2>Videorreportajes</h2></div><p>Tres miradas sobre la violencia escolar: un caso que exige atención, lo que ocurre dentro de las escuelas y las respuestas de la comunidad educativa.</p></div><div class="cards">
 <article class="film reveal"><div class="poster"><img alt="Fachada del Liceo Naval Almirante Guise." class="scene-photo" decoding="async" loading="lazy" height="1200" src="img/reportaje-caso-guise.jpg" width="1800"/><span class="num">VIDEORREPORTAJE 01</span><button aria-label="Ver introducción: El caso que nos obliga a mirar." class="play" data-story="0">▶</button></div><div class="film-body"><span class="tag">Un caso para mirar de frente</span><h3>El caso que nos obliga a mirar.</h3><p>Una mirada al caso que plantea preguntas sobre la violencia escolar y la respuesta de la comunidad educativa.</p><p class="mini">Fotografía proporcionada para el reportaje</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un aula y estudiantes, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-aula.jpg" width="1376"/><span class="num">VIDEORREPORTAJE 02</span><button aria-label="Ver introducción: ¿Qué está ocurriendo dentro de las escuelas?" class="play" data-story="1">▶</button></div><div class="film-body"><span class="tag">Dentro de las escuelas</span><h3>¿Qué está ocurriendo dentro de las escuelas?</h3><p>Una mirada a la convivencia escolar y a las situaciones de violencia que ocurren en los colegios.</p><p class="mini">Imagen referencial · Generada con IA</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un patio escolar, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-institucional.jpg" width="1376"/><span class="num">VIDEORREPORTAJE 03</span><button aria-label="Ver introducción: ¿Estamos previniendo o simplemente reaccionando?" class="play" data-story="2">▶</button></div><div class="film-body"><span class="tag">Prevención y respuesta</span><h3>¿Estamos previniendo o simplemente reaccionando?</h3><p>Las acciones de la comunidad educativa frente a la violencia escolar: prevención, atención y respuesta.</p><p class="mini">Imagen referencial · Generada con IA</p></div></article></div></section></div>
@@ -1046,7 +1086,7 @@ footer .logo {
 </div>
 </main>
 <dialog id="story"><div class="dialoghead"><span>CAPÍTULO AUDIOVISUAL · SECUENCIA NARRATIVA</span><button class="close">Cerrar ×</button></div><div class="stage" id="stage"><small id="scene-label"></small><h3 id="scene-title"></h3><p id="scene-body"></p></div><div class="story-controls"><button id="prev">← Anterior</button><span class="mini" id="scene-count"></span><button id="auto">Reproducir secuencia</button><button id="next">Siguiente →</button></div><div class="dialog-note">Secuencia visual de la investigación. Utiliza los controles para explorar las escenas y datos a tu propio ritmo.</div></dialog>
-<script>
+<button type="button" id="backToTop" class="back-to-top" aria-label="Volver arriba" title="Volver al inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button><script>
 'use strict';
 document.documentElement.classList.add('js');
 const q=id=>document.getElementById(id);
@@ -1123,4 +1163,11 @@ document.addEventListener('touchstart', (e) => {
   }
 }, {passive: true});
 
-</script></body></html>
+
+// Botón volver al inicio
+const backToTopBtn = document.getElementById('backToTop');
+if (backToTopBtn) {
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}</script></body></html>
