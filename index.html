@@ -2656,6 +2656,27 @@ if (!paused && 'IntersectionObserver' in window) {
 #reportajes .section-top>div{max-width:760px}
 @media(max-width:700px){.case-context{padding:28px 0 34px}.case-context-content{grid-template-columns:1fr;gap:20px}.case-context p{font-size:14px;line-height:1.75}.case-context-image{max-height:300px}}
 </style>
+<style id="compact-editorial-spacing">
+/* Unificar el ritmo vertical y reducir espacios vacíos entre bloques del reportaje */
+.section{padding:42px 0!important}
+.data{padding:42px 0!important}
+.interview-section.section{padding:42px 0!important}
+.section-top{margin-bottom:22px!important}
+.report-opening{padding:30px 0!important}
+.case-context{padding:28px 0 32px!important}
+#dataExplorer .card{margin:16px 0!important;padding:24px!important}
+#datos .report-copy{margin:20px auto 24px!important}
+@media(max-width:700px){
+ .section{padding:32px 0!important}
+ .data{padding:32px 0!important}
+ .interview-section.section{padding:32px 0!important}
+ .section-top{margin-bottom:18px!important}
+ .report-opening{padding:24px 0!important}
+ .case-context{padding:24px 0 28px!important}
+ #dataExplorer .card{margin:13px 0!important;padding:17px!important}
+ #datos .report-copy{margin:16px auto 20px!important}
+}
+</style>
 <script id="editorial-story-order">
 (function(){
  const intro=document.querySelector('.report-opening');
