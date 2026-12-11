@@ -2638,9 +2638,10 @@ if (!paused && 'IntersectionObserver' in window) {
 </script>
 
 <style id="report-opening-final-width">
-.report-opening>.wrap{width:100%!important;max-width:1250px!important;padding-left:40px!important;padding-right:40px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+/* El contenedor exterior .wrap ya aporta los márgenes comunes del sitio.
+   Este .wrap anidado no debe volver a sumar 40 px por lado. */
+.report-opening>.wrap{display:block!important;width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0!important;box-sizing:border-box!important}
 .report-opening .report-opening-inner{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
 .report-opening .report-opening-inner>p{display:block!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
-@media(max-width:700px){.report-opening>.wrap{padding-left:20px!important;padding-right:20px!important}}
 </style>
 </body></html>
