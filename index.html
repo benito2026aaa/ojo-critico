@@ -2734,4 +2734,77 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 })();
 </script>
 
+
+<style id="balanced-chart-layout">
+/* Cuadrícula editorial equilibrada: seis gráficos en tarjetas parejas y mapa a todo el ancho */
+@media(min-width:901px){
+  #dataExplorer #content{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start!important;
+    column-gap:18px!important;
+    row-gap:16px!important;
+  }
+  #dataExplorer #content>#g1,
+  #dataExplorer #content>#g2,
+  #dataExplorer #content>#g3,
+  #dataExplorer #content>#g4,
+  #dataExplorer #content>#g5,
+  #dataExplorer #content>#g6{
+    grid-column:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:22px!important;
+    align-self:start!important;
+  }
+  #dataExplorer #content>#g7{
+    grid-column:1/-1!important;
+    width:100%!important;
+    margin:0!important;
+    padding:24px!important;
+  }
+  #dataExplorer #g1 .bars,
+  #dataExplorer #g3 .bars{max-width:none!important}
+}
+@media(max-width:900px){
+  #dataExplorer #content{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  #dataExplorer #content>#g1,
+  #dataExplorer #content>#g2,
+  #dataExplorer #content>#g3,
+  #dataExplorer #content>#g4,
+  #dataExplorer #content>#g5,
+  #dataExplorer #content>#g6,
+  #dataExplorer #content>#g7{
+    grid-column:1!important;
+    width:100%!important;
+    margin:0!important;
+    padding:20px!important;
+  }
+}
+#dataExplorer #content>.report-copy{
+  grid-column:1/-1!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:8px 0 10px!important;
+}
+#dataExplorer #content>.report-copy p{max-width:100%!important}
+#dataExplorer #content>.report-copy h3{margin-top:12px!important}
+#dataExplorer .card .sectionhead{margin-bottom:14px!important}
+#dataExplorer .card .bars{margin:14px 0 16px!important}
+#dataExplorer .card .baritem{margin:13px 0!important}
+#dataExplorer .card .source{margin-top:10px!important}
+#dataExplorer .card .year-chart{margin-top:10px!important}
+#dataExplorer #g7 .map-layout{gap:18px!important}
+@media(max-width:700px){
+  #dataExplorer #content>.report-copy{margin:4px 0 8px!important}
+  #dataExplorer #content>#g1,
+  #dataExplorer #content>#g2,
+  #dataExplorer #content>#g3,
+  #dataExplorer #content>#g4,
+  #dataExplorer #content>#g5,
+  #dataExplorer #content>#g6,
+  #dataExplorer #content>#g7{padding:16px!important}
+}
+</style>
 </body></html>
