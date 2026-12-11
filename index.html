@@ -3059,4 +3059,29 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 .report-testimonies .testimony-closing{font-size:16px;line-height:1.85;font-weight:600;color:#292725;border-left:3px solid #a52e3c;padding:4px 0 4px 18px;margin:12px 0 0}
 @media(max-width:700px){.report-testimonies{padding:36px 0!important}.report-testimonies .report-lead{font-size:15px}.report-testimonies .testimony-story{padding:22px 0}.report-testimonies .testimony-video-grid{grid-template-columns:1fr}}
 </style>
+
+<style id="unified-report-body-typography">
+/* Unificar el tamaño de todos los párrafos del reportaje */
+.report-opening p,
+.case-context p,
+#datos .report-copy p,
+.report-testimonies .report-lead,
+.report-testimonies .testimony-story>p:not(.testimony-role),
+.report-testimonies .testimony-closing{
+  font-size:16px!important;
+  line-height:1.8!important;
+}
+@media(max-width:700px){
+  .report-opening p,
+  .case-context p,
+  #datos .report-copy p,
+  .report-testimonies .report-lead,
+  .report-testimonies .testimony-story>p:not(.testimony-role),
+  .report-testimonies .testimony-closing{
+    font-size:15px!important;
+    line-height:1.75!important;
+  }
+}
+</style>
+
 </body></html>
