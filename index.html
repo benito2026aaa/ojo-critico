@@ -2395,4 +2395,47 @@ if (!paused && 'IntersectionObserver' in window) {
 })();
 </script>
 
+
+<!-- UGEL POPUP VISUAL MATCH: LIGHT MAP CALLOUTS -->
+<style id="ugel-popup-light-style">
+/* Elimina el panel informativo antiguo que aparece debajo del mapa */
+#dataExplorer #g7 .ugel-detail{display:none!important}
+/* El cuadro emergente usa la misma tarjeta clara de las etiquetas del mapa */
+#districtMapPopup.district-map-popup,
+.district-map-popup{
+ background:#eaf1f7!important;
+ color:#63788d!important;
+ border:1px solid #566575!important;
+ border-radius:7px!important;
+ box-shadow:0 3px 9px rgba(25,40,55,.22)!important;
+ padding:17px 18px 15px!important;
+}
+.district-map-popup .district-popup-kicker{
+ color:#788b9d!important;font-size:10px!important;letter-spacing:.5px!important;font-weight:500!important;
+}
+.district-map-popup .district-popup-name{
+ color:#63788d!important;font-size:20px!important;font-weight:700!important;
+}
+.district-map-popup .district-popup-ugel{
+ color:#6c7d8e!important;font-size:13px!important;line-height:1.5!important;
+}
+.district-map-popup .district-popup-count{
+ color:#637b91!important;font-size:19px!important;font-weight:700!important;
+}
+.district-map-popup .district-popup-note{color:#718294!important}
+.district-map-popup .district-popup-close{
+ color:#5e7184!important;font-size:22px!important;
+}
+.district-map-popup .district-popup-close:hover{color:#26394b!important}
+</style>
+<script id="ugel-remove-native-title-tooltips">
+(function(){
+ function cleanMapTitles(){
+  document.querySelectorAll('#dataExplorer #g7 .ugelmap title').forEach(t=>t.remove());
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanMapTitles);
+ else cleanMapTitles();
+})();
+</script>
+
 </body></html>
