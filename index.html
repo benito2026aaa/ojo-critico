@@ -2524,4 +2524,82 @@ if (!paused && 'IntersectionObserver' in window) {
 })();
 </script>
 
+
+<!-- UGEL HOVER POPUP INDEPENDENT FIX -->
+<style id="ugel-hover-independent-style">
+#ugelHoverPopup{
+ position:fixed!important;display:none;z-index:2147483647!important;
+ width:min(290px,calc(100vw - 24px));box-sizing:border-box;
+ padding:15px 17px 14px;background:#eaf1f7!important;color:#63788d!important;
+ border:1px solid #566575!important;border-radius:7px!important;
+ box-shadow:0 3px 9px rgba(25,40,55,.22)!important;
+ pointer-events:none!important;font-family:inherit;
+}
+#ugelHoverPopup.is-visible{display:block!important}
+#ugelHoverPopup .uh-kicker{display:block;color:#788b9d;font-size:11px;margin-bottom:5px}
+#ugelHoverPopup .uh-name{margin:0 0 7px;color:#63788d;font-size:19px;font-weight:700;line-height:1.2}
+#ugelHoverPopup .uh-districts{margin:0 0 8px;color:#6c7d8e;font-size:12px;line-height:1.45}
+#ugelHoverPopup .uh-count{display:block;color:#637b91;font-size:16px;font-weight:700;line-height:1.35}
+#dataExplorer #g7 .ugelmap .ugel-zone{cursor:pointer!important}
+</style>
+<script id="ugel-hover-independent-script">
+(function(){
+ const DATA={
+ "1":{name:"San Juan de Miraflores",count:"919",percent:"12,8",districts:"Lurín · Pachacámac · Pucusana · Punta Hermosa · Punta Negra · San Bartolo · San Juan de Miraflores · Santa María del Mar · Villa El Salvador · Villa María del Triunfo"},
+ "2":{name:"Rímac",count:"1.141",percent:"15,9",districts:"Independencia · Los Olivos · Rímac · San Martín de Porres"},
+ "3":{name:"Cercado / Lince",count:"1.437",percent:"20,0",districts:"Breña · Cercado de Lima · Jesús María · La Victoria · Lince · Magdalena del Mar · Pueblo Libre · San Isidro · San Miguel"},
+ "4":{name:"Comas",count:"783",percent:"10,9",districts:"Ancón · Carabayllo · Comas · Puente Piedra · Santa Rosa"},
+ "5":{name:"San Juan de Lurigancho",count:"754",percent:"10,5",districts:"San Juan de Lurigancho · El Agustino"},
+ "6":{name:"Ate Vitarte",count:"824",percent:"11,4",districts:"Ate · Chaclacayo · Cieneguilla · La Molina · Lurigancho · Santa Anita"},
+ "7":{name:"San Borja",count:"1.340",percent:"18,6",districts:"Barranco · Chorrillos · Miraflores · San Borja · San Luis · Santiago de Surco · Surquillo"}
+ };
+ let popup=null,active=null;
+ function groupAt(target){return target instanceof Element?target.closest('#g7 .ugelmap g.ugel-zone[data-ugel]'):null;}
+ function ensurePopup(){
+  if(popup)return popup;
+  popup=document.createElement('div');popup.id='ugelHoverPopup';
+  popup.innerHTML='<span class="uh-kicker"></span><h3 class="uh-name"></h3><p class="uh-districts"></p><strong class="uh-count"></strong>';
+  document.body.appendChild(popup);return popup;
+ }
+ function place(e){
+  const p=ensurePopup(),w=Math.min(290,innerWidth-24),h=p.offsetHeight||150;
+  let x=e.clientX+16,y=e.clientY+16;
+  if(x+w>innerWidth-10)x=e.clientX-w-16;
+  if(y+h>innerHeight-10)y=e.clientY-h-16;
+  p.style.left=Math.max(10,x)+'px';p.style.top=Math.max(10,y)+'px';
+ }
+ function show(g,e){
+  const id=g.getAttribute('data-ugel'),d=DATA[id];if(!d)return;
+  const p=ensurePopup();
+  p.querySelector('.uh-kicker').textContent='UGEL '+id.padStart(2,'0');
+  p.querySelector('.uh-name').textContent=d.name;
+  p.querySelector('.uh-districts').textContent=d.districts;
+  p.querySelector('.uh-count').textContent=d.count+' reportes · '+d.percent+' % del total de Lima Metropolitana';
+  p.classList.add('is-visible');active=g;place(e);
+ }
+ document.addEventListener('pointerover',e=>{
+  if(e.pointerType==='touch')return;
+  const g=groupAt(e.target);if(!g)return;
+  if(g===active)return;
+  show(g,e);
+ },true);
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||!active)return;
+  const g=groupAt(e.target);
+  if(g===active)place(e);
+  else{popup?.classList.remove('is-visible');active=null;}
+ },true);
+ document.addEventListener('pointerout',e=>{
+  if(e.pointerType==='touch'||!active)return;
+  const g=groupAt(e.target);
+  if(g!==active)return;
+  if(groupAt(e.relatedTarget)===active)return;
+  popup?.classList.remove('is-visible');active=null;
+ },true);
+ document.addEventListener('click',e=>{
+  if(groupAt(e.target)){popup?.classList.remove('is-visible');active=null;}
+ },true);
+})();
+</script>
+
 </body></html>
