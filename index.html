@@ -2649,10 +2649,12 @@ if (!paused && 'IntersectionObserver' in window) {
 .case-context{padding:38px 0 46px;border-bottom:1px solid rgba(255,255,255,.12)}
 .case-context-inner{width:100%;max-width:none}
 .case-context .eyebrow{display:block;margin-bottom:12px}
-.case-context h2{margin:0 0 14px;font-size:clamp(25px,3vw,36px);line-height:1.15;color:#f4f0f1}
+.case-context h2{margin:0 0 18px;font-size:clamp(25px,3vw,36px);line-height:1.15;color:#f4f0f1}
+.case-context-content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:28px;align-items:center}
 .case-context p{margin:0;max-width:none;color:#000000!important;font-size:16px;line-height:1.85}
+.case-context-image{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center}
 #reportajes .section-top>div{max-width:760px}
-@media(max-width:700px){.case-context{padding:28px 0 34px}.case-context p{font-size:14px;line-height:1.75}}
+@media(max-width:700px){.case-context{padding:28px 0 34px}.case-context-content{grid-template-columns:1fr;gap:20px}.case-context p{font-size:14px;line-height:1.75}.case-context-image{max-height:300px}}
 </style>
 <script id="editorial-story-order">
 (function(){
@@ -2664,7 +2666,7 @@ if (!paused && 'IntersectionObserver' in window) {
  const context=document.createElement('section');
  context.className='case-context';
  context.id='liceo-naval-context';
- context.innerHTML='<div class="case-context-inner"><span class="eyebrow">UN CASO QUE EXIGE ATENCIÓN</span><h2>El caso del Liceo Naval: una alerta sobre la protección en las escuelas</h2><p>La denuncia de una presunta agresión sexual contra una estudiante del Liceo Naval Almirante Guise puso en discusión la capacidad de las instituciones educativas para proteger a sus alumnos y responder ante hechos de violencia. Más allá de la investigación del caso, su tratamiento exige cautela: evitar la exposición de la menor, respetar la presunción de inocencia y preguntarnos qué mecanismos de prevención, escucha y atención deben activarse cuando una estudiante comunica una situación de riesgo. Este caso abre el recorrido; los datos que siguen permiten observar la dimensión del problema en Lima Metropolitana.</p></div>';
+ context.innerHTML='<div class="case-context-inner"><span class="eyebrow">UN CASO QUE EXIGE ATENCIÓN</span><h2>El caso del Liceo Naval: una alerta sobre la protección en las escuelas</h2><div class="case-context-content"><p>La denuncia de una presunta agresión sexual contra una estudiante del Liceo Naval Almirante Guise puso en discusión la capacidad de las instituciones educativas para proteger a sus alumnos y responder ante hechos de violencia. Más allá de la investigación del caso, su tratamiento exige cautela: evitar la exposición de la menor, respetar la presunción de inocencia y preguntarnos qué mecanismos de prevención, escucha y atención deben activarse cuando una estudiante comunica una situación de riesgo. Este caso abre el recorrido; los datos que siguen permiten observar la dimensión del problema en Lima Metropolitana.</p><img class="case-context-image" src="https://portal.andina.pe/EDPfotografia3/Thumbnail/2026/09/20/001316721W.jpg" alt="Fotografía de Andina relacionada con el caso del Liceo Naval" loading="eager" decoding="async"></div></div>';
  intro.insertAdjacentElement('afterend',context);
  charts.parentNode.insertBefore(charts,interviews);
  const videoWrap=document.createElement('div');
