@@ -2891,47 +2891,43 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 }
 </style>
 
-<style id="center-data-graphics">
-/* Centrar visualmente los gráficos dentro de sus tarjetas */
-#datos #dataExplorer #content>.card{
-  text-align:center!important;
+
+
+<style id="center-data-dashboard">
+/* Centrar el bloque completo de gráficos respecto al ancho de la página */
+#datos #dataExplorer{
+  width:100%!important;
+  max-width:none!important;
 }
-#datos #dataExplorer .card .sectionhead{
-  justify-content:center!important;
-  text-align:center!important;
-}
-#datos #dataExplorer .card .sectionhead>div{
-  width:100%;
-}
-#datos #dataExplorer .card .bars,
-#datos #dataExplorer .card .year-chart,
-#datos #dataExplorer .card .monthly,
-#datos #dataExplorer .card .map-layout{
+#datos #dataExplorer #content{
+  width:100%!important;
+  max-width:1160px!important;
   margin-left:auto!important;
   margin-right:auto!important;
+  justify-content:center!important;
 }
-#datos #dataExplorer .card .bars{
-  width:100%!important;
-  max-width:900px!important;
+#datos #dataExplorer #content>.card{
+  justify-self:stretch!important;
+  text-align:left!important;
 }
-#datos #dataExplorer .card .year-chart{
-  width:100%!important;
-  max-width:1000px!important;
+#datos #dataExplorer .card .sectionhead{
+  justify-content:flex-start!important;
+  text-align:left!important;
 }
-#datos #dataExplorer .card .monthly{
-  width:100%!important;
-  max-width:1000px!important;
+#datos #dataExplorer .card .bars,
+#datos #dataExplorer .card .monthly,
+#datos #dataExplorer .card .map-layout{
+  margin-left:0!important;
+  margin-right:0!important;
+  max-width:none!important;
 }
 #datos #dataExplorer #g7 .map-layout{
-  width:100%!important;
-  max-width:1100px!important;
-  text-align:left!important;
+  max-width:none!important;
 }
-#datos #dataExplorer .card>.source{
-  text-align:left!important;
-}
-@media(max-width:700px){
-  #datos #dataExplorer .card .sectionhead{justify-content:center!important}
+@media(max-width:900px){
+  #datos #dataExplorer #content{
+    max-width:680px!important;
+  }
 }
 </style>
 </body></html>
