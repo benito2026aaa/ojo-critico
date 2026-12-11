@@ -2321,4 +2321,78 @@ if (!paused && 'IntersectionObserver' in window) {
  });
 })();
 </script>
+
+<!-- OJO CRITICO UGEL INTERACTION HARDENING -->
+<style id="ugel-click-interaction-fix">
+#dataExplorer #g7 .ugelmap{pointer-events:auto!important;touch-action:manipulation}
+#dataExplorer #g7 .ugelmap [data-ugel]{pointer-events:all!important;cursor:pointer!important}
+#dataExplorer #g7 .ugelmap [data-ugel] path,
+#dataExplorer #g7 .ugelmap [data-ugel] rect,
+#dataExplorer #g7 .ugelmap [data-ugel] text,
+#dataExplorer #g7 .ugelmap [data-ugel] circle{pointer-events:visiblePainted!important;cursor:pointer!important}
+#dataExplorer #g7 .ugelmap [data-ugel]:focus-visible{outline:none;filter:brightness(1.18)}
+</style>
+<script id="ugel-click-interaction-fix-js">
+(function(){
+ const info={
+  "1":{name:"San Juan de Miraflores",count:"919",pct:"12,8 %",districts:"Lurín · Pachacámac · Pucusana · Punta Hermosa · Punta Negra · San Bartolo · San Juan de Miraflores · Santa María del Mar · Villa El Salvador · Villa María del Triunfo"},
+  "2":{name:"Rímac",count:"1.141",pct:"15,9 %",districts:"Independencia · Los Olivos · Rímac · San Martín de Porres"},
+  "3":{name:"Cercado / Lince",count:"1.437",pct:"20,0 %",districts:"Breña · Cercado de Lima · Jesús María · La Victoria · Lince · Magdalena del Mar · Pueblo Libre · San Isidro · San Miguel"},
+  "4":{name:"Comas",count:"783",pct:"10,9 %",districts:"Ancón · Carabayllo · Comas · Puente Piedra · Santa Rosa"},
+  "5":{name:"San Juan de Lurigancho",count:"754",pct:"10,5 %",districts:"San Juan de Lurigancho · El Agustino"},
+  "6":{name:"Ate Vitarte",count:"824",pct:"11,4 %",districts:"Ate · Chaclacayo · Cieneguilla · La Molina · Lurigancho · Santa Anita"},
+  "7":{name:"San Borja",count:"1.340",pct:"18,6 %",districts:"Barranco · Chorrillos · Miraflores · San Borja · San Luis · Santiago de Surco · Surquillo"}
+ };
+ function zoneFromEvent(e){
+  const path=typeof e.composedPath==="function"?e.composedPath():[];
+  for(const node of path){
+   if(node&&node.nodeType===1&&node.matches&&node.matches('#dataExplorer #g7 .ugelmap [data-ugel]'))return node;
+  }
+  const t=e.target;
+  return t&&t.closest?t.closest('#dataExplorer #g7 .ugelmap [data-ugel]'):null;
+ }
+ function openInfo(zone,e){
+  if(!zone)return false;
+  const id=zone.getAttribute('data-ugel'),d=info[id];
+  if(!d)return false;
+  let box=document.getElementById('districtMapPopup');
+  if(!box){
+   box=document.createElement('aside');box.id='districtMapPopup';box.className='district-map-popup';
+   box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
+   box.innerHTML='<button type="button" class="district-popup-close" aria-label="Cerrar">×</button><span class="district-popup-kicker">DATOS DE LA UGEL</span><h3 class="district-popup-name"></h3><p class="district-popup-ugel"></p><strong class="district-popup-count"></strong><small class="district-popup-note"></small>';
+   document.body.appendChild(box);
+   box.querySelector('.district-popup-close').addEventListener('click',()=>box.classList.remove('is-open'));
+  }
+  box.querySelector('.district-popup-name').textContent='UGEL '+id.padStart(2,'0')+' · '+d.name;
+  box.querySelector('.district-popup-ugel').textContent=d.districts;
+  box.querySelector('.district-popup-count').textContent=d.count+' reportes · '+d.pct+' del total de Lima Metropolitana';
+  box.querySelector('.district-popup-note').textContent='Haz clic en otra zona del mapa para consultar otra UGEL.';
+  const x=e&&Number.isFinite(e.clientX)&&e.clientX?e.clientX:Math.min(window.innerWidth-160,zone.getBoundingClientRect().left+zone.getBoundingClientRect().width/2);
+  const y=e&&Number.isFinite(e.clientY)&&e.clientY?e.clientY:Math.min(window.innerHeight-120,zone.getBoundingClientRect().top+zone.getBoundingClientRect().height/2);
+  box.style.left=Math.max(12,Math.min(x+14,window.innerWidth-300))+'px';
+  box.style.top=Math.max(12,Math.min(y+14,window.innerHeight-210))+'px';
+  box.classList.add('is-open');
+  document.querySelectorAll('#dataExplorer #g7 .ugelmap [data-ugel]').forEach(n=>n.classList.toggle('selected',n===zone));
+  return true;
+ }
+ document.addEventListener('click',function(e){
+  const zone=zoneFromEvent(e);
+  if(zone){e.preventDefault();e.stopPropagation();openInfo(zone,e);return;}
+  const box=document.getElementById('districtMapPopup');
+  if(box&&box.classList.contains('is-open')&&!e.target.closest('#districtMapPopup'))box.classList.remove('is-open');
+ },true);
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){document.getElementById('districtMapPopup')?.classList.remove('is-open');return;}
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const zone=zoneFromEvent(e);
+  if(zone){e.preventDefault();e.stopPropagation();openInfo(zone,e);}
+ },true);
+ document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('#dataExplorer #g7 .ugelmap [data-ugel]').forEach(n=>{
+   n.setAttribute('tabindex','0');n.setAttribute('role','button');
+  });
+ });
+})();
+</script>
+
 </body></html>
