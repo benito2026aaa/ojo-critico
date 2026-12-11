@@ -2464,4 +2464,64 @@ if (!paused && 'IntersectionObserver' in window) {
 })();
 </script>
 
+
+<!-- UGEL MAP HOVER POPUPS -->
+<style id="ugel-hover-popup-style">
+#districtMapPopup.ugel-hover-popup{pointer-events:none!important;z-index:100000!important}
+#districtMapPopup.ugel-hover-popup .district-popup-close{display:none!important}
+</style>
+<script id="ugel-hover-popup-behavior">
+(function(){
+ let active=null;
+ function getGroup(target){
+  return target instanceof Element ? target.closest('#dataExplorer #g7 .ugelmap [data-ugel]') : null;
+ }
+ function getDistrict(group,target){
+  const path=target instanceof Element ? target.closest('path') : null;
+  const title=path?.querySelector('title')?.textContent?.trim()
+    || group?.querySelector('title')?.textContent?.trim() || '';
+  return title.split('·')[0]?.trim() || 'Distrito seleccionado';
+ }
+ function show(group,event){
+  const id=group.getAttribute('data-ugel');
+  if(!window.UGELINFO?.[id] || typeof window.ocSelectUgel!=='function')return;
+  window.ocSelectUgel(group,event);
+  const popup=document.getElementById('districtMapPopup');
+  if(!popup)return;
+  popup.classList.add('ugel-hover-popup');
+  popup.querySelector('.district-popup-kicker').textContent='UGEL '+id.padStart(2,'0')+' · '+window.UGELINFO[id].name;
+  popup.querySelector('.district-popup-name').textContent=getDistrict(group,event.target);
+  popup.querySelector('.district-popup-ugel').textContent=window.UGELINFO[id].districts.join(' · ');
+  popup.querySelector('.district-popup-count').textContent=window.UGELINFO[id].count.toLocaleString('es-PE')+' reportes · '+window.UGELINFO[id].percent.toFixed(1).replace('.',',')+' % del total';
+  popup.querySelector('.district-popup-note').textContent='La cifra corresponde al total de la UGEL, no únicamente a este distrito.';
+  active=group;
+ }
+ document.addEventListener('pointerover',function(e){
+  if(e.pointerType==='touch')return;
+  const group=getGroup(e.target);
+  if(!group)return;
+  if(group===active && document.getElementById('districtMapPopup')?.classList.contains('is-open'))return;
+  show(group,e);
+ },true);
+ document.addEventListener('pointerout',function(e){
+  if(e.pointerType==='touch')return;
+  const group=getGroup(e.target);
+  if(!group || group!==active)return;
+  const next=getGroup(e.relatedTarget);
+  if(next===group)return;
+  const popup=document.getElementById('districtMapPopup');
+  popup?.classList.remove('is-open');
+  active=null;
+ },true);
+ document.addEventListener('click',function(e){
+  const group=getGroup(e.target);
+  if(group){
+   const popup=document.getElementById('districtMapPopup');
+   popup?.classList.remove('ugel-hover-popup');
+   active=null;
+  }
+ },true);
+})();
+</script>
+
 </body></html>
