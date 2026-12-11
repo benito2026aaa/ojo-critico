@@ -3121,4 +3121,72 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 <style id="remove-data-heading-underline">
 #datos .section-top h2:after{content:none!important;display:none!important}
 </style>
+
+<style id="compact-data-editorial-layout">
+/* Lectura más compacta: análisis en dos columnas, sin quitar información */
+@media(min-width:901px){
+  #datos #dataExplorer #content>.report-copy:not(:first-child){
+    column-count:2!important;
+    column-gap:38px!important;
+    column-rule:1px solid rgba(170,174,190,.18);
+    max-width:none!important;
+    margin:8px 0 14px!important;
+    padding:0 4px!important;
+    column-fill:balance;
+  }
+  #datos #dataExplorer #content>.report-copy:not(:first-child) p,
+  #datos #dataExplorer #content>.report-copy:not(:first-child) h3{
+    break-inside:avoid-column!important;
+  }
+  #datos #dataExplorer #content>.report-copy:not(:first-child) h3{
+    break-after:avoid!important;
+    margin:8px 0 7px!important;
+    font-size:22px!important;
+  }
+}
+#datos #dataExplorer #content>.report-copy:first-child{
+  max-width:920px!important;
+  margin:0 auto 14px!important;
+}
+#datos #dataExplorer #content>.report-copy p{
+  font-size:14px!important;
+  line-height:1.65!important;
+  margin:0 0 9px!important;
+}
+#datos #dataExplorer #content>.report-copy .lead{
+  font-size:16px!important;
+  line-height:1.65!important;
+}
+#datos #dataExplorer #content>.card{
+  padding:19px!important;
+  border-radius:9px!important;
+}
+#datos #dataExplorer #content>.card .sectionhead{
+  margin-bottom:10px!important;
+}
+#datos #dataExplorer #content>.card .sectionhead h2{
+  font-size:clamp(19px,1.8vw,23px)!important;
+}
+#datos #dataExplorer #content>.card .bars{
+  margin:10px 0 12px!important;
+}
+#datos #dataExplorer #content>.card .baritem{
+  margin:11px 0!important;
+}
+#datos #dataExplorer #content>.card .track{
+  height:19px!important;
+}
+#datos #dataExplorer #content>.card .source{
+  margin-top:8px!important;
+  padding-top:8px!important;
+}
+@media(max-width:900px){
+  #datos #dataExplorer #content>.report-copy:not(:first-child){
+    column-count:1!important;
+    margin:8px 0 12px!important;
+  }
+  #datos #dataExplorer #content>.card{padding:16px!important}
+}
+</style>
+
 </body></html>
