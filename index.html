@@ -2053,7 +2053,47 @@ html.paused .section-top h2:after{transform:scaleX(1)}
 }
 </style>
 
-</head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i aria-hidden="true"><svg viewBox="0 0 32 22" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2 11C5.6 5.8 10.3 3.2 16 3.2S26.4 5.8 30 11c-3.6 5.2-8.3 7.8-14 7.8S5.6 16.2 2 11Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="11" r="4.1" fill="currentColor"/><circle cx="17.4" cy="9.7" r="1.15" fill="#f6f4ec"/></svg></i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div> <h1>¿Cuándo el colegio <span>deja de ser seguro?</span></h1><p class="slogan">Violencia entre adolescentes: Las alertas que Lima todavía no está escuchando</p></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div></div><div class="cards">
+
+<style id="reportaje-editorial-styles">
+#reportaje{background:#17181e;color:#f1eff2;padding:76px 0 82px;border-block:1px solid #4c2b36}
+#reportaje .report-shell{max-width:940px;margin:auto}
+#reportaje .report-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#ff7788;text-transform:uppercase}
+#reportaje h2{font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-2px;margin:16px 0}
+#reportaje .report-deck{font-size:19px;line-height:1.5;color:#d4cbd3;max-width:760px;margin:0 0 32px}
+#reportaje .report-meta{display:flex;gap:16px;flex-wrap:wrap;color:#a9a5b1;font-size:11px;border-block:1px solid #4a3b45;padding:13px 0;margin-bottom:32px}
+#reportaje .report-body{max-width:760px}
+#reportaje .report-body p{font-size:15px;line-height:1.85;color:#d0cdd5;margin:0 0 20px}
+#reportaje .report-body .lead{font-size:18px;line-height:1.75;color:#f0edf1}
+#reportaje h3{font-size:27px;line-height:1.2;letter-spacing:-.6px;margin:42px 0 14px;color:#fff}
+#reportaje figure{margin:28px 0 30px;padding:22px 24px;background:#202129;border:1px solid #45404b;border-radius:5px}
+#reportaje figure figcaption{font-size:11px;color:#aaa5b2;line-height:1.6;margin-top:15px}
+#reportaje .fig-title{font-size:14px;font-weight:800;color:#f4eff3;margin-bottom:5px}
+#reportaje .fig-sub{font-size:10px;color:#aaa5b2;margin-bottom:17px}
+#reportaje .figure-row{display:grid;grid-template-columns:minmax(125px,1fr) 2fr 70px;gap:12px;align-items:center;margin:12px 0;font-size:11px;color:#e6e0e7}
+#reportaje .figure-track{height:13px;background:#39323d;border-radius:2px;overflow:hidden}
+#reportaje .figure-fill{height:100%;background:#f04a5d;border-radius:2px}
+#reportaje .figure-row:nth-of-type(2) .figure-fill{background:#b8869d}
+#reportaje .figure-row:nth-of-type(3) .figure-fill{background:#92919e}
+#reportaje .figure-value{text-align:right;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+#reportaje .year-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#reportaje .year-cell{background:#292630;padding:14px;border-left:3px solid #f04a5d}
+#reportaje .year-cell b{display:block;font-size:22px;color:#fff}
+#reportaje .year-cell span{display:block;font-size:10px;color:#bdb6c3;margin-top:4px}
+#reportaje .month-bars{height:150px;display:flex;align-items:end;gap:7px;padding:8px 0 0;border-bottom:1px solid #61515d}
+#reportaje .month-col{flex:1;min-width:0;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+#reportaje .month-col i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#ff7788,#a92c47);border-radius:3px 3px 0 0;min-height:3px}
+#reportaje .month-col small{font-size:9px;color:#bdb6c3}
+#reportaje .month-col b{font-size:9px;color:#fff;font-weight:600}
+#reportaje .map-link{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 20px;border:1px solid #75404d;background:#241a22;border-radius:5px;margin:25px 0}
+#reportaje .map-link strong{font-size:14px;color:#fff}
+#reportaje .map-link span{font-size:11px;color:#c6b9c4}
+#reportaje .map-link a{flex:none;background:#d72c3d;color:white;padding:10px 14px;border-radius:3px;font-size:11px;font-weight:bold}
+#reportaje blockquote{margin:20px 0;padding:18px 22px;border-left:3px solid #f04a5d;background:#211d25;color:#e4dce5;font-size:14px;line-height:1.75}
+#reportaje .report-source{font-size:11px!important;color:#aaa5b2!important;border-top:1px solid #4a3b45;padding-top:16px;margin-top:28px!important}
+@media(max-width:700px){#reportaje{padding:48px 0}#reportaje figure{padding:17px 14px}#reportaje .figure-row{grid-template-columns:105px 1fr 57px;gap:8px;font-size:10px}#reportaje .year-grid{gap:6px}#reportaje .year-cell{padding:10px}#reportaje .year-cell b{font-size:18px}#reportaje .month-bars{gap:3px}#reportaje .month-col small{font-size:8px}#reportaje .month-col b{font-size:8px}#reportaje .map-link{align-items:flex-start;flex-direction:column}}
+</style>
+
+</head><body><div class="progress" id="progress"></div><header><div class="wrap head"><a class="logo" href="#inicio"><i aria-hidden="true"><svg viewBox="0 0 32 22" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2 11C5.6 5.8 10.3 3.2 16 3.2S26.4 5.8 30 11c-3.6 5.2-8.3 7.8-14 7.8S5.6 16.2 2 11Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="11" r="4.1" fill="currentColor"/><circle cx="17.4" cy="9.7" r="1.15" fill="#f6f4ec"/></svg></i>ojo<span>crítico</span></a><nav aria-label="Secciones del especial" class="site-nav"><a class="current" href="#inicio">Inicio</a><a href="#reportaje">Reportaje</a><a href="#reportajes">Videorreportajes</a><a href="#entrevistas">Entrevistas</a><a href="#datos">Datos</a></nav></div></header><main id="inicio"><noscript><p style="padding:16px;text-align:center;color:#fff;background:#55202b">Esta vista previa no permite interacción. Abre el archivo en un navegador para usar los botones y las secuencias animadas.</p></noscript><div class="wrap"><section class="hero"><div> <h1>¿Cuándo el colegio <span>deja de ser seguro?</span></h1><p class="slogan">Violencia entre adolescentes: Las alertas que Lima todavía no está escuchando</p></div></section><div aria-label="Temas de la investigación" class="scrolling-ticker"><div class="scrolling-ticker-inner"><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b><span>DATOS QUE IMPORTAN</span><b>✳</b><span>VIOLENCIA ESCOLAR</span><b>✳</b><span>LAS VOCES DE LA ESCUELA</span><b>✳</b><span>7 UGEL METROPOLITANAS</span><b>✳</b><span>PERIODISMO QUE PREGUNTA</span><b>✳</b></div></div><section class="section" id="reportajes"><div class="section-top reveal"><div><h2>Videorreportajes</h2></div></div><div class="cards">
 <article class="film reveal"><div class="poster"><img alt="Fachada del Liceo Naval Almirante Guise." class="scene-photo" decoding="async" loading="lazy" height="1200" src="img/reportaje-caso-guise.jpg" width="1800"/><button aria-label="Ver introducción: El caso que nos obliga a mirar." class="play" data-story="0">▶</button></div><div class="film-body"><span class="tag">Un caso para mirar de frente</span><h3>El caso que nos obliga a mirar.</h3><p>Una mirada al caso que plantea preguntas sobre la violencia escolar y la respuesta de la comunidad educativa.</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un aula y estudiantes, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-aula.jpg" width="1376"/><button aria-label="Ver introducción: ¿Qué está ocurriendo dentro de las escuelas?" class="play" data-story="1">▶</button></div><div class="film-body"><span class="tag">Dentro de las escuelas</span><h3>¿Qué está ocurriendo dentro de las escuelas?</h3><p>Una mirada a la convivencia escolar y a las situaciones de violencia que ocurren en los colegios.</p></div></article>
 <article class="film reveal"><div class="poster"><img alt="Imagen referencial de un patio escolar, generada con IA." class="scene-photo" decoding="async" loading="lazy" height="768" src="img/reportaje-institucional.jpg" width="1376"/><button aria-label="Ver introducción: ¿Estamos previniendo o simplemente reaccionando?" class="play" data-story="2">▶</button></div><div class="film-body"><span class="tag">Prevención y respuesta</span><h3>¿Estamos previniendo o simplemente reaccionando?</h3><p>Las acciones de la comunidad educativa frente a la violencia escolar: prevención, atención y respuesta.</p></div></article></div></section></div>
@@ -2085,7 +2125,73 @@ html.paused .section-top h2:after{transform:scaleX(1)}
     <section class="ugel-legend-item" style="--ugel-color:#86bf8b"><h4><i></i>UGEL 06</h4><p>Ate, Chaclacayo, Cieneguilla, La Molina, Lurigancho y Santa Anita.</p></section>
     <section class="ugel-legend-item" style="--ugel-color:#e1b4ca"><h4><i></i>UGEL 07</h4><p>Barranco, Chorrillos, Miraflores, San Borja, San Luis, Santiago de Surco y Surquillo.</p></section>
   </div>
-</aside></div><p class="source">Fuente: Portal SíseVe (Minedu) · DRE Lima Metropolitana · Casos registrados a octubre 2026</p></section></div></div></div></section>  <!-- FOOTER EDITORIAL OFICIAL -->
+</aside></div><p class="source">Fuente: Portal SíseVe (Minedu) · DRE Lima Metropolitana · Casos registrados a octubre 2026</p></section></div></div></div></section>
+<section id="reportaje" aria-labelledby="reportaje-title">
+ <div class="wrap"><article class="report-shell">
+  <div class="report-kicker">Investigación · Ojo Crítico</div>
+  <h2 id="reportaje-title">¿Cuándo el colegio deja de ser seguro?</h2>
+  <p class="report-deck">Violencia entre adolescentes: las alertas que Lima todavía no está escuchando.</p>
+  <div class="report-meta"><span>PERIODISMO DE DATOS</span><span>LIMA METROPOLITANA</span><span>ENERO–OCTUBRE DE 2026</span></div>
+  <div class="report-body">
+   <p class="lead">El colegio debería ser un espacio de aprendizaje y protección. Sin embargo, entre enero y octubre de 2026 se registraron 7.198 reportes de violencia escolar en Lima Metropolitana. La cifra representa más de un tercio de los casos reportados en el país y revela una situación que no puede reducirse a conflictos aislados entre estudiantes.</p>
+   <h3>Una violencia que no siempre se ve</h3>
+   <p>En el periodo analizado, el país acumuló 20.523 reportes. Lima Metropolitana concentró 7.198, mientras que las demás regiones reunieron 13.325. La capital, por tanto, representa el 35,1 % del total nacional: una proporción que dimensiona el problema, aunque no debe confundirse con una tasa de prevalencia, pues no considera el tamaño de la población escolar.</p>
+   <figure><div class="fig-title">01 · Lima Metropolitana frente al resto del país</div><div class="fig-sub">Distribución de reportes registrados · enero–octubre de 2026</div>
+    <div class="figure-row"><span>Lima Metropolitana</span><div class="figure-track"><div class="figure-fill" style="width:35.1%"></div></div><span class="figure-value">7.198 · 35,1 %</span></div>
+    <div class="figure-row"><span>Resto del Perú</span><div class="figure-track"><div class="figure-fill" style="width:64.9%"></div></div><span class="figure-value">13.325 · 64,9 %</span></div>
+    <figcaption>De cada diez reportes registrados en el país, alrededor de tres corresponden a Lima Metropolitana.</figcaption>
+   </figure>
+   <p>La comparación anual también exige mirar periodos equivalentes. Entre enero y octubre, Lima pasó de 5.198 reportes en 2024 y 5.156 en 2025 a 7.198 en 2026. En el conjunto del país, los registros aumentaron de 15.622 y 15.302 a 20.523, respectivamente. El salto de 2026 es una señal que requiere atención, pero los reportes reflejan casos registrados y no permiten, por sí solos, concluir si aumentó en la misma proporción la incidencia real o la disposición a denunciar.</p>
+   <figure><div class="fig-title">02 · Evolución de los reportes</div><div class="fig-sub">Comparación de enero a octubre en cada año</div>
+    <div class="year-grid"><div class="year-cell"><b>5.198</b><span>Lima · 2024</span><b>15.622</b><span>Perú · 2024</span></div><div class="year-cell"><b>5.156</b><span>Lima · 2025</span><b>15.302</b><span>Perú · 2025</span></div><div class="year-cell"><b>7.198</b><span>Lima · 2026</span><b>20.523</b><span>Perú · 2026</span></div></div>
+    <figcaption>La comparación utiliza el mismo tramo del año para evitar contrastar diez meses de 2026 con doce meses de años anteriores.</figcaption>
+   </figure>
+   <h3>El daño tiene distintas formas</h3>
+   <p>Los registros de Lima muestran que la violencia psicológica y la física concentran la mayor parte de los reportes. La primera suma 3.109 casos (43,2 %) y la segunda 3.003 (41,7 %). La violencia sexual representa el 15,1 %, con 1.086 reportes. Aunque aparece en una proporción menor, su gravedad exige respuestas de protección, atención especializada y seguimiento que eviten la revictimización.</p>
+   <figure><div class="fig-title">03 · Tipos de violencia reportada en Lima</div><div class="fig-sub">7.198 reportes · enero–octubre de 2026</div>
+    <div class="figure-row"><span>Psicológica</span><div class="figure-track"><div class="figure-fill" style="width:43.2%"></div></div><span class="figure-value">3.109 · 43,2 %</span></div>
+    <div class="figure-row"><span>Física</span><div class="figure-track"><div class="figure-fill" style="width:41.7%"></div></div><span class="figure-value">3.003 · 41,7 %</span></div>
+    <div class="figure-row"><span>Sexual</span><div class="figure-track"><div class="figure-fill" style="width:15.1%"></div></div><span class="figure-value">1.086 · 15,1 %</span></div>
+    <figcaption>Las categorías describen el tipo de violencia consignado en el registro; no son mutuamente excluyentes en todos los procesos de atención.</figcaption>
+   </figure>
+   <p>El registro mensual permite observar cómo se distribuyeron las denuncias a lo largo del año. Los mayores volúmenes aparecen en septiembre y octubre. Estos datos corresponden al mes en que se ingresó el reporte al sistema, no necesariamente al momento en que ocurrió la agresión. Por eso, un aumento mensual también puede estar relacionado con demoras en la comunicación o el registro de los hechos.</p>
+   <figure><div class="fig-title">04 · Reportes registrados por mes</div><div class="fig-sub">Lima Metropolitana · 2026 · cantidad de reportes</div>
+    <div class="month-bars">
+     <div class="month-col"><b>29</b><i style="height:2%"></i><small>Ene</small></div><div class="month-col"><b>41</b><i style="height:2.3%"></i><small>Feb</small></div><div class="month-col"><b>282</b><i style="height:15.8%"></i><small>Mar</small></div><div class="month-col"><b>795</b><i style="height:44.6%"></i><small>Abr</small></div><div class="month-col"><b>600</b><i style="height:33.6%"></i><small>May</small></div><div class="month-col"><b>738</b><i style="height:41.4%"></i><small>Jun</small></div><div class="month-col"><b>751</b><i style="height:42.1%"></i><small>Jul</small></div><div class="month-col"><b>819</b><i style="height:45.9%"></i><small>Ago</small></div><div class="month-col"><b>1.784</b><i style="height:100%"></i><small>Sep</small></div><div class="month-col"><b>1.359</b><i style="height:76.2%"></i><small>Oct</small></div>
+    </div><figcaption>Septiembre concentra el mayor número de registros del periodo. Noviembre y diciembre no forman parte del corte analizado.</figcaption>
+   </figure>
+   <h3>¿Quién ejerce la violencia y dónde se concentra?</h3>
+   <p>En el 77,3 % de los registros de Lima, la persona señalada como agresora figura como otro estudiante: 5.563 reportes. En el 22,7 % restante (1.635), se consigna a personal de la institución educativa como presunto agresor. La distinción importa: la convivencia escolar requiere prevención entre pares, pero también mecanismos de supervisión y denuncia cuando la violencia involucra a personas adultas de la comunidad educativa.</p>
+   <figure><div class="fig-title">05 · ¿Quién figura ejerciendo la violencia?</div><div class="fig-sub">Lima Metropolitana · enero–octubre de 2026</div>
+    <div class="figure-row"><span>Entre escolares</span><div class="figure-track"><div class="figure-fill" style="width:77.3%"></div></div><span class="figure-value">5.563 · 77,3 %</span></div>
+    <div class="figure-row"><span>Personal IE a escolares</span><div class="figure-track"><div class="figure-fill" style="width:22.7%"></div></div><span class="figure-value">1.635 · 22,7 %</span></div>
+    <figcaption>La categoría indica quién aparece señalado en el reporte; no equivale a una determinación judicial de responsabilidad.</figcaption>
+   </figure>
+   <p>La secundaria concentra 4.715 reportes, equivalentes al 65,8 % de los casos con nivel educativo identificado. Primaria registra 2.222 (31 %) e inicial, 228 (3,2 %). El peso de la secundaria vuelve necesario reforzar la prevención y los canales de escucha durante la adolescencia, sin dejar de atender las señales de violencia en los primeros años escolares.</p>
+   <figure><div class="fig-title">06 · Reportes por nivel educativo</div><div class="fig-sub">Educación Básica Regular · registros con nivel clasificado</div>
+    <div class="figure-row"><span>Secundaria</span><div class="figure-track"><div class="figure-fill" style="width:65.8%"></div></div><span class="figure-value">4.715 · 65,8 %</span></div>
+    <div class="figure-row"><span>Primaria</span><div class="figure-track"><div class="figure-fill" style="width:31%"></div></div><span class="figure-value">2.222 · 31,0 %</span></div>
+    <div class="figure-row"><span>Inicial</span><div class="figure-track"><div class="figure-fill" style="width:3.2%"></div></div><span class="figure-value">228 · 3,2 %</span></div>
+    <figcaption>La distribución corresponde a 7.165 reportes con nivel educativo clasificado; 33 registros del total no tienen esa variable consignada.</figcaption>
+   </figure>
+   <p>La distribución territorial también presenta diferencias. La UGEL 03 registra 1.437 casos (20 %), seguida de la UGEL 07 con 1.340 (18,6 %) y la UGEL 02 con 1.141 (15,9 %). Estas cifras representan totales por jurisdicción educativa y no permiten afirmar que un distrito tenga más riesgo que otro: para ello sería necesario comparar los reportes con la cantidad de estudiantes de cada zona.</p>
+   <div class="map-link"><div><strong>07 · Explora los reportes por UGEL</strong><br/><span>Consulta las siete jurisdicciones de Lima Metropolitana en el mapa interactivo y selecciona cada zona para ver sus cifras.</span></div><a href="#g7">Ver mapa interactivo ↗</a></div>
+   <h3>El caso Liceo Naval: una alerta sobre la protección</h3>
+   <p>El <a href="https://es.wikipedia.org/wiki/Caso_Liceo_Naval" target="_blank" rel="noopener noreferrer" style="color:#ff8290;text-decoration:underline">caso Liceo Naval</a>, conocido públicamente a partir de una denuncia por presunta agresión sexual contra una estudiante, puso en discusión la protección que deben garantizar las instituciones educativas y la respuesta frente a hechos de esta naturaleza. El caso debe abordarse con cautela: una denuncia requiere investigación y garantías, mientras que la prioridad institucional debe ser proteger a la estudiante, preservar su identidad y evitar cualquier forma de revictimización.</p>
+   <p>Más allá de un caso concreto, la pregunta es qué ocurre después de que una alerta llega a la escuela. Registrar una denuncia no basta si no existen medidas oportunas de protección, acompañamiento y seguimiento. La respuesta debe ser clara, confidencial y centrada en los derechos de niñas, niños y adolescentes.</p>
+   <h3>Las voces detrás de las cifras</h3>
+   <p>Un docente entrevistado bajo anonimato advierte que el aislamiento, la tristeza persistente y los cambios repentinos de comportamiento pueden ser señales de alerta, aunque no prueban por sí solos que exista violencia. Su recomendación es escuchar sin juzgar, generar confianza y activar el apoyo psicológico y los canales institucionales correspondientes.</p>
+   <blockquote>La prevención necesita canales seguros para comunicar lo que ocurre y una coordinación constante entre docentes, equipos de psicología y familias.</blockquote>
+   <p>Desde otro ámbito, Jhon Alex Huamán, voluntario en reinserción juvenil, relata su trabajo de acompañamiento a adolescentes en centros juveniles mediante talleres, reflexiones y apoyo espiritual. Su experiencia recuerda que las trayectorias de violencia requieren respuestas que no se limiten al castigo. Su labor, sin embargo, es voluntaria y espiritual: no sustituye la atención psicológica ni la intervención profesional que cada adolescente pueda necesitar.</p>
+   <h3>Prevenir antes de reaccionar</h3>
+   <p>Las cifras muestran la dimensión de los reportes, pero detrás de cada registro hay una experiencia que exige atención. La escuela no puede limitarse a reaccionar cuando el daño ya ocurrió. Necesita adultos que escuchen, protocolos que se cumplan, equipos preparados y mecanismos de denuncia que protejan a quienes se atreven a hablar.</p>
+   <p>La seguridad escolar no se mide solo por la ausencia de denuncias. Se construye cuando cada estudiante sabe que será escuchado, protegido y acompañado.</p>
+   <p class="report-source">Fuente de los gráficos: SíseVe (Minedu) y datos presentados en el especial Ojo Crítico. Corte: enero–octubre de 2026. El caso Liceo Naval se incorpora como contexto a partir de información pública; las denuncias se presentan como presuntas y no como hechos judicialmente establecidos.</p>
+  </div>
+ </article></div>
+</section>
+
+  <!-- FOOTER EDITORIAL OFICIAL -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-row">
