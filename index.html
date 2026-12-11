@@ -2558,7 +2558,7 @@ if (!paused && 'IntersectionObserver' in window) {
  function ensurePopup(){
   if(popup)return popup;
   popup=document.createElement('div');popup.id='ugelHoverPopup';
-  popup.innerHTML='<span class="uh-kicker"></span><h3 class="uh-name"></h3><p class="uh-districts"></p><strong class="uh-count"></strong>';
+  popup.innerHTML='<h3 class="uh-name"></h3><strong class="uh-count"></strong>';
   document.body.appendChild(popup);return popup;
  }
  function place(e){
@@ -2571,10 +2571,8 @@ if (!paused && 'IntersectionObserver' in window) {
  function show(g,e){
   const id=g.getAttribute('data-ugel'),d=DATA[id];if(!d)return;
   const p=ensurePopup();
-  p.querySelector('.uh-kicker').textContent='UGEL '+id.padStart(2,'0');
-  p.querySelector('.uh-name').textContent=d.name;
-  p.querySelector('.uh-districts').textContent=d.districts;
-  p.querySelector('.uh-count').textContent=d.count+' reportes · '+d.percent+' % del total de Lima Metropolitana';
+  p.querySelector('.uh-name').textContent='UGEL '+id.padStart(2,'0');
+  p.querySelector('.uh-count').textContent=d.count+' casos · '+d.percent+' %';
   p.classList.add('is-visible');active=g;place(e);
  }
  document.addEventListener('pointerover',e=>{
