@@ -2171,20 +2171,33 @@ window.ocSelectUgel=function(group,event){
  // No depender de onclick inline, que puede ser bloqueado por la política CSP del sitio.
 // Capturar el clic en fase capture para que ningún manejador de la página
 // lo intercepte antes de llegar al documento. Incluye las formas y rótulos SVG.
+// Interacción robusta del mapa: cualquier distrito/zona dentro del SVG responde al clic.
 document.addEventListener('click',function(e){
  const target=e.target;
  const group=target && typeof target.closest==='function'
-   ? target.closest('#dataExplorer [data-ugel].ugel-zone, #dataExplorer [data-ugel].map-label')
+   ? target.closest('#dataExplorer .ugelmap [data-ugel]')
    : null;
- if(!group)return;
+ if(!group || !UGELINFO[group.getAttribute('data-ugel')])return;
  e.preventDefault();
  e.stopPropagation();
  window.ocSelectUgel(group,e);
 },true);
 document.addEventListener('keydown',e=>{
- const group=e.target instanceof Element?e.target.closest('#dataExplorer .ugel-zone[data-ugel], #dataExplorer .map-label[data-ugel]'):null;
- if(group&&(e.key==='Enter'||e.key===' ')){e.preventDefault();window.ocSelectUgel(group,e);}
+ const group=e.target instanceof Element
+   ? e.target.closest('#dataExplorer .ugelmap [data-ugel]')
+   : null;
+ if(group&&(e.key==='Enter'||e.key===' ')){
+  e.preventDefault();
+  window.ocSelectUgel(group,e);
+ }
  if(e.key==='Escape')document.getElementById('districtMapPopup')?.classList.remove('is-open');
+});
+// Cerrar el cuadro al hacer clic fuera de él y fuera del mapa.
+document.addEventListener('click',e=>{
+ const popup=document.getElementById('districtMapPopup');
+ if(!popup || !popup.classList.contains('is-open'))return;
+ if(e.target.closest?.('#districtMapPopup, #dataExplorer .ugelmap [data-ugel]'))return;
+ popup.classList.remove('is-open');
 });
 // Motion Feedback & Dynamic Counters
 function animateValue(obj, start, end, duration) {
