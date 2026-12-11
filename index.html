@@ -2724,7 +2724,11 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
  const context=document.createElement('section');
  context.className='case-context';
  context.id='liceo-naval-context';
- context.innerHTML='<div class="case-context-inner"><span class="eyebrow">UN CASO QUE EXIGE ATENCIÓN</span><h2>El caso del Liceo Naval: una alerta sobre la protección en las escuelas</h2><div class="case-context-content"><p>La denuncia de una presunta agresión sexual contra una estudiante del Liceo Naval Almirante Guise puso en discusión la capacidad de las instituciones educativas para proteger a sus alumnos y responder ante hechos de violencia. Más allá de la investigación del caso, su tratamiento exige cautela: evitar la exposición de la menor, respetar la presunción de inocencia y preguntarnos qué mecanismos de prevención, escucha y atención deben activarse cuando una estudiante comunica una situación de riesgo. Este caso abre el recorrido; los datos que siguen permiten observar la dimensión del problema en Lima Metropolitana.</p><img class="case-context-image" src="https://portal.andina.pe/EDPfotografia3/Thumbnail/2026/09/20/001316721W.jpg" alt="Fotografía de Andina relacionada con el caso del Liceo Naval" loading="eager" decoding="async"></div></div>';
+ context.innerHTML='<div class="case-context-inner"><span class="eyebrow">UN CASO QUE EXIGE ATENCIÓN</span><h2>El caso del Liceo Naval: una alerta sobre la protección en las escuelas</h2><div class="case-context-content"><p>La denuncia de una presunta agresión sexual contra una estudiante del Liceo Naval Almirante Guise puso en discusión la capacidad de las instituciones educativas para proteger a sus alumnos y responder ante hechos de violencia. Más allá de la investigación del caso, su tratamiento exige cautela: evitar la exposición de la menor, respetar la presunción de inocencia y preguntarnos qué mecanismos de prevención, escucha y atención deben activarse cuando una estudiante comunica una situación de riesgo. Este caso abre el recorrido; los datos que siguen permiten observar la dimensión del problema en Lima Metropolitana.</p><button type="button" class="case-video-trigger" aria-label="Reproducir video sobre el caso del Liceo Naval"><img class="case-context-image" src="https://portal.andina.pe/EDPfotografia3/Thumbnail/2026/09/20/001316721W.jpg" alt="Reproducir video sobre el caso del Liceo Naval" loading="eager" decoding="async"><span class="case-video-play" aria-hidden="true">▶</span></button></div></div><dialog class="case-video-dialog" aria-label="Video sobre el caso del Liceo Naval"><button type="button" class="case-video-close" aria-label="Cerrar video">×</button><div class="case-video-frame"><iframe title="Video sobre el caso del Liceo Naval" src="https://drive.google.com/file/d/18WL1tcPQYf9Kcs2PRj1MJQj1SXepwb4q/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></dialog>';
+ context.querySelector('.case-video-trigger').addEventListener('click',()=>context.querySelector('.case-video-dialog').showModal());
+ context.querySelector('.case-video-close').addEventListener('click',()=>context.querySelector('.case-video-dialog').close());
+ context.querySelector('.case-video-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+ context.querySelector('.case-video-dialog').addEventListener('close',()=>{const f=context.querySelector('.case-video-dialog iframe');f.src='https://drive.google.com/file/d/18WL1tcPQYf9Kcs2PRj1MJQj1SXepwb4q/preview'});
  intro.insertAdjacentElement('afterend',context);
  charts.parentNode.insertBefore(charts,interviews);
  const videoWrap=document.createElement('div');
@@ -2733,7 +2737,18 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
  interviews.insertAdjacentElement('afterend',videoWrap);
 })();
 </script>
-
+<style id="liceo-case-video-styles">
+.case-video-trigger{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;text-align:inherit}
+.case-video-trigger .case-context-image{display:block;width:100%;height:auto}
+.case-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;padding-left:4px;background:rgba(20,20,24,.82);border:2px solid #fff;color:#fff;font-size:25px;box-shadow:0 4px 24px #0006;transition:transform .2s,background .2s}
+.case-video-trigger:hover .case-video-play{transform:translate(-50%,-50%) scale(1.09);background:var(--red,#d83d50)}
+.case-video-dialog{width:min(1000px,calc(100vw - 32px));max-width:none;padding:0;border:0;background:#090909;overflow:visible}
+.case-video-dialog::backdrop{background:rgba(0,0,0,.84)}
+.case-video-frame{width:100%;aspect-ratio:16/9;background:#000}
+.case-video-frame iframe{width:100%;height:100%;border:0}
+.case-video-close{position:absolute;right:8px;top:-44px;border:0;background:transparent;color:#fff;font-size:36px;cursor:pointer;line-height:1}
+@media(max-width:700px){.case-video-dialog{width:calc(100vw - 24px)}.case-video-play{width:54px;height:54px;font-size:21px}}
+</style>
 
 <style id="balanced-chart-layout">
 /* Cuadrícula editorial equilibrada: seis gráficos en tarjetas parejas y mapa a todo el ancho */
