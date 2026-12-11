@@ -2484,15 +2484,15 @@ if (!paused && 'IntersectionObserver' in window) {
  }
  function show(group,event){
   const id=group.getAttribute('data-ugel');
-  if(!window.UGELINFO?.[id] || typeof window.ocSelectUgel!=='function')return;
+  if(typeof UGELINFO==='undefined' || !UGELINFO[id] || typeof window.ocSelectUgel!=='function')return;
   window.ocSelectUgel(group,event);
   const popup=document.getElementById('districtMapPopup');
   if(!popup)return;
   popup.classList.add('ugel-hover-popup');
-  popup.querySelector('.district-popup-kicker').textContent='UGEL '+id.padStart(2,'0')+' · '+window.UGELINFO[id].name;
+  popup.querySelector('.district-popup-kicker').textContent='UGEL '+id.padStart(2,'0')+' · '+UGELINFO[id].name;
   popup.querySelector('.district-popup-name').textContent=getDistrict(group,event.target);
-  popup.querySelector('.district-popup-ugel').textContent=window.UGELINFO[id].districts.join(' · ');
-  popup.querySelector('.district-popup-count').textContent=window.UGELINFO[id].count.toLocaleString('es-PE')+' reportes · '+window.UGELINFO[id].percent.toFixed(1).replace('.',',')+' % del total';
+  popup.querySelector('.district-popup-ugel').textContent=UGELINFO[id].districts.join(' · ');
+  popup.querySelector('.district-popup-count').textContent=UGELINFO[id].count.toLocaleString('es-PE')+' reportes · '+UGELINFO[id].percent.toFixed(1).replace('.',',')+' % del total';
   popup.querySelector('.district-popup-note').textContent='La cifra corresponde al total de la UGEL, no únicamente a este distrito.';
   active=group;
  }
