@@ -2188,9 +2188,8 @@ if (!paused && 'IntersectionObserver' in window) {
    let panel=card.querySelector('.chart-interaction-detail');
    if(!panel){panel=document.createElement('div');panel.className='chart-interaction-detail';panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');const source=card.querySelector('.source,.chartnote,.method,.monthly,.year-chart,.bars');(source||card).insertAdjacentElement('afterend',panel);}
    panel.textContent='';
-   const strong=document.createElement('strong');strong.textContent='Dato seleccionado';
    const span=document.createElement('span');span.textContent=detailFor(item);
-   panel.append(strong,span);
+   panel.append(span);
  }
  root.addEventListener('click',function(e){
    const item=e.target.closest('.baritem,.columns .col,.year .pair');
