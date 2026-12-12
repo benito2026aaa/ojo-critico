@@ -3143,6 +3143,11 @@ document.addEventListener('DOMContentLoaded',function(){
   const nodes=Array.from(root.children);
   const intro=nodes.find(n=>n.classList.contains('report-copy'));
   const grid=document.createElement('div');grid.className='chart-grid';
+  grid.style.setProperty('display','grid','important');
+  grid.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');
+  grid.style.setProperty('grid-auto-flow','row','important');
+  grid.style.setProperty('width','100%','important');
+  grid.style.setProperty('gap','22px','important');
   const mapUnit=document.createElement('div');mapUnit.className='map-unit';
   for(let i=1;i<=6;i++){
     const card=nodes.find(n=>n.id==='g'+i);
@@ -3150,6 +3155,14 @@ document.addEventListener('DOMContentLoaded',function(){
     const pos=nodes.indexOf(card);
     const analysis=nodes[pos+1]&&nodes[pos+1].classList.contains('report-copy')?nodes[pos+1]:null;
     const unit=document.createElement('div');unit.className='chart-unit';
+    unit.style.setProperty('display','flex','important');
+    unit.style.setProperty('flex-direction','column','important');
+    unit.style.setProperty('width','100%','important');
+    unit.style.setProperty('min-width','0','important');
+    unit.style.setProperty('grid-column','auto','important');
+    card.style.setProperty('width','100%','important');
+    card.style.setProperty('max-width','100%','important');
+    card.style.setProperty('grid-column','auto','important');
     unit.appendChild(card);if(analysis)unit.appendChild(analysis);grid.appendChild(unit);
   }
   const map=nodes.find(n=>n.id==='g7');
