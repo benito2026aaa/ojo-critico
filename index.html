@@ -2629,7 +2629,7 @@ if (!paused && 'IntersectionObserver' in window) {
  "3":{name:"Cercado / Lince",count:"1.437",percent:"20,0",districts:"Breña · Cercado de Lima · Jesús María · La Victoria · Lince · Magdalena del Mar · Pueblo Libre · San Isidro · San Miguel"},
  "4":{name:"Comas",count:"783",percent:"10,9",districts:"Ancón · Carabayllo · Comas · Puente Piedra · Santa Rosa"},
  "5":{name:"San Juan de Lurigancho",count:"754",percent:"10,5",districts:"San Juan de Lurigancho · El Agustino"},
- "6":{name:"Ate Vitarte",count:"824",percent:"11,4",districts:"Ate · Chaclacayo · Cieneguilla · La Molina · Lurigancho · Santa Anita"},
+ "6":{name:"Ate Vitarte",count:"824",percent:"11,4",districts:"Ate · Chaclacayo · Cieneguilla · La Molina · Lurigancho-Chosica · Santa Anita"},
  "7":{name:"San Borja",count:"1.340",percent:"18,6",districts:"Barranco · Chorrillos · Miraflores · San Borja · San Luis · Santiago de Surco · Surquillo"}
  };
  let popup=null,active=null;
@@ -2637,7 +2637,7 @@ if (!paused && 'IntersectionObserver' in window) {
  function ensurePopup(){
   if(popup)return popup;
   popup=document.createElement('div');popup.id='ugelHoverPopup';
-  popup.innerHTML='<h3 class="uh-name"></h3><strong class="uh-count"></strong>';
+  popup.innerHTML='<h3 class="uh-name"></h3><p class="uh-districts"></p><strong class="uh-count"></strong>';
   document.body.appendChild(popup);return popup;
  }
  function place(e){
@@ -2651,7 +2651,8 @@ if (!paused && 'IntersectionObserver' in window) {
   const id=g.getAttribute('data-ugel'),d=DATA[id];if(!d)return;
   const p=ensurePopup();
   p.querySelector('.uh-name').textContent='UGEL '+id.padStart(2,'0');
-  p.querySelector('.uh-count').textContent=d.count+' casos · '+d.percent+' %';
+  p.querySelector('.uh-districts').textContent='Distritos: '+d.districts;
+  p.querySelector('.uh-count').textContent=d.count+' reportes · '+d.percent+' %';
   p.classList.add('is-visible');active=g;place(e);
  }
  document.addEventListener('pointerover',e=>{
