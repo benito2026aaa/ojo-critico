@@ -3332,5 +3332,19 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 @media(max-width:760px){
  #datos #dataExplorer #content>.map-unit{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
 }
+
+/* Al retirar la leyenda, el mapa aprovecha todo el ancho interno de su tarjeta */
+#datos #dataExplorer #g7 .map-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:0!important;
+ width:100%!important;
+}
+#datos #dataExplorer #g7 .map-layout>div{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+}
+#datos #dataExplorer #g7 .ugelmap{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+}
 </style>
 </body></html>
