@@ -3290,11 +3290,11 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 <style id="data-two-column-charts-full-width-text">
 #datos>.wrap{width:100%!important;max-width:1250px!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--page-gutter,0px)!important;padding-right:var(--page-gutter,0px)!important;box-sizing:border-box!important}
 #datos #dataExplorer,#datos #dataExplorer #content{display:block!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
-#datos #dataExplorer #content>.chart-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;width:100%!important;max-width:100%!important;margin:26px 0 30px!important;padding:0!important;align-items:stretch!important;box-sizing:border-box!important}
-#datos #dataExplorer #content>.chart-grid>.card{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#datos #dataExplorer #content>.chart-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:24px!important;width:100%!important;max-width:100%!important;margin:26px 0 30px!important;padding:0!important;align-items:stretch!important;justify-content:stretch!important;box-sizing:border-box!important}
+#datos #dataExplorer #content>.chart-grid>.card{display:block!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
 #datos #dataExplorer #content>.report-copy,#datos #dataExplorer #content>.data-full-width-copy,#datos #dataExplorer #content>.data-full-width-copy>.report-copy{display:block!important;width:100%!important;max-width:100%!important;margin:24px 0 30px!important;box-sizing:border-box!important}
 #datos #dataExplorer #content>.map-unit{display:block!important;width:100%!important;max-width:100%!important;margin:30px 0 0!important;box-sizing:border-box!important}
 #datos #dataExplorer #content>.map-unit>.card{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
-@media(max-width:800px){#datos #dataExplorer #content>.chart-grid{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}}
+@media(max-width:560px){#datos #dataExplorer #content>.chart-grid{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}}
 </style>
 </body></html>
