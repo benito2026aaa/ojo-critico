@@ -3146,24 +3146,34 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 (function(){
  function arrangeDataCharts(){
   const root=document.querySelector("#datos #dataExplorer #content");
-  if(!root)return;
+  if(!root||root.dataset.editorialRowsReady==="1")return;
   const nodes=Array.from(root.children),cards={},after={};
   const intro=nodes.find(n=>n.classList.contains("report-copy"));
   for(let i=1;i<=7;i++){
    cards[i]=nodes.find(n=>n.id==="g"+i);
    if(cards[i]){const next=nodes[nodes.indexOf(cards[i])+1];if(next&&next.classList.contains("report-copy"))after[i]=next;}
   }
+  const analyses=[
+   "La comparación revela un cambio de escala en los registros: después de dos años con cifras similares, 2026 muestra un aumento marcado tanto en Lima como en el conjunto del país. Que la capital reúna más de un tercio de los reportes nacionales y que sus registros crezcan frente a 2024 y 2025 obliga a mirar con atención la capacidad de prevención y respuesta de las escuelas. Sin embargo, el sistema contabiliza denuncias y alertas, no todos los hechos ocurridos; el incremento puede estar relacionado tanto con la violencia como con una mayor detección o disposición a reportarla. Además, el peso de Lima debe leerse considerando el tamaño de su población escolar.",
+   "Los gráficos muestran que la violencia escolar no se reduce a una sola forma ni ocurre en un único momento del año: el daño psicológico y el físico tienen un peso casi equivalente y, juntos, representan la gran mayoría de los reportes. La violencia sexual constituye una proporción menor, pero exige una respuesta especializada y protocolos de protección. El fuerte aumento de registros en septiembre y octubre también merece atención institucional; no obstante, esos meses corresponden a la fecha en que los casos ingresaron al sistema, no necesariamente al momento de la agresión. Por eso, el pico puede reflejar hechos recientes, reportes tardíos o una acumulación de alertas.",
+   "La violencia aparece principalmente en las relaciones entre estudiantes, pero los reportes que señalan a personal de las instituciones educativas muestran que la responsabilidad de protección también debe mirar a los adultos y a los propios mecanismos escolares de supervisión y denuncia. A la vez, la concentración de registros en secundaria sitúa a esa etapa como una prioridad preventiva, sin que ello permita afirmar que allí exista una mayor tasa de violencia: para medir el riesgo habría que comparar los casos con la matrícula de cada nivel. La respuesta, por tanto, debe combinar convivencia entre pares, vigilancia institucional y atención adecuada a cada etapa educativa."
+  ];
   const output=[];if(intro)output.push(intro);
-  [[1,2],[3,4],[5,6]].forEach(pair=>{
+  [[1,2],[3,4],[5,6]].forEach((pair,index)=>{
    const grid=document.createElement("div");grid.className="chart-grid";
    pair.forEach(n=>{if(cards[n])grid.appendChild(cards[n]);});
    if(grid.children.length)output.push(grid);
+   pair.forEach(n=>{if(after[n])after[n].remove();});
    const analysis=document.createElement("div");analysis.className="data-full-width-copy";
-   pair.forEach(n=>{if(after[n])analysis.appendChild(after[n]);});
-   if(analysis.children.length)output.push(analysis);
+   const copy=document.createElement("div");copy.className="report-copy";
+   const p=document.createElement("p");p.textContent=analyses[index];copy.appendChild(p);analysis.appendChild(copy);output.push(analysis);
   });
-  if(cards[7]){const mapWrap=document.createElement("div");mapWrap.className="map-unit";mapWrap.appendChild(cards[7]);if(after[7])mapWrap.appendChild(after[7]);output.push(mapWrap);}
-  root.replaceChildren(...output);root.dataset.twoColumnReady="1";
+  if(cards[7]){
+   const mapWrap=document.createElement("div");mapWrap.className="map-unit";mapWrap.appendChild(cards[7]);
+   if(after[7]){after[7].innerHTML='<p>El mapa permite observar cómo se distribuyen territorialmente los reportes entre las UGEL. Las cifras más altas se registran en las UGEL 03, 07 y 02, pero estos volúmenes absolutos no indican por sí solos dónde existe mayor riesgo: también dependen de la cantidad de estudiantes y escuelas de cada jurisdicción. La lectura territorial debe servir para orientar preguntas y recursos, no para etiquetar distritos o comunidades.</p>';mapWrap.appendChild(after[7]);}
+   output.push(mapWrap);
+  }
+  root.replaceChildren(...output);root.dataset.editorialRowsReady="1";
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrangeDataCharts,{once:true});else arrangeDataCharts();
 })();
