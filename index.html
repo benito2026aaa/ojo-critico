@@ -1643,6 +1643,8 @@ html.paused .section-top h2:after{transform:scaleX(1)}
   text-shadow:0 2px 12px rgba(0,0,0,.72),0 1px 3px rgba(0,0,0,.8)!important;
 }
 .hero h1 span{color:var(--red)!important;-webkit-text-stroke:.25px rgba(0,0,0,.35)}
+/* Ocultar los controles de secuencia cuando el diálogo muestra un videorreportaje incrustado */
+#story-controls[hidden]{display:none!important}
 </style><meta content="Ojo Crítico: especial multimedia con siete visualizaciones interactivas sobre reportes de violencia escolar en Lima Metropolitana (enero–octubre 2026), videorreportajes y entrevistas." name="description"/><link rel="stylesheet" href="assets/interview-backgrounds.css"/><style>
 /* Cuadro 2: Perú siempre azul; Lima Metropolitana siempre coral */
 #dataExplorer #g2 .year > .pair:last-child > div {
@@ -2245,7 +2247,7 @@ const stories=[[['El caso que nos obliga a mirar.','Un caso para examinar la vio
 let currentStory=0, scene=0;
 function renderScene(){const s=stories[currentStory][scene];q('scene-label').textContent='REPORTAJE 0'+(currentStory+1)+' / PROPUESTA DE INTRODUCCIÓN';q('scene-title').textContent=s[0];q('scene-body').textContent=s[1];q('scene-count').textContent=(scene+1)+' / 3';q('prev').disabled=scene===0;q('next').disabled=scene===2;q('stage').classList.remove('swap');requestAnimationFrame(()=>requestAnimationFrame(()=>q('stage').classList.add('swap')))}
 function stopAuto(){if(auto)clearInterval(auto);auto=null;q('auto').textContent='Reproducir secuencia'}
-document.querySelectorAll('[data-story]').forEach(b=>b.addEventListener('click',()=>{stopAuto();const isPsychologist=b.dataset.story==='0',isReportageTwo=b.dataset.story==='1',hasEmbeddedVideo=isPsychologist||isReportageTwo;q('psychologist-video').hidden=!isPsychologist;q('reportage-two-video').hidden=!isReportageTwo;q('stage').hidden=hasEmbeddedVideo;q('story-controls').hidden=hasEmbeddedVideo;q('story-note').hidden=hasEmbeddedVideo;q('story-heading').textContent=isPsychologist?'':isReportageTwo?'VIDEORREPORTAJE 02 · DENTRO DE LAS ESCUELAS':'CAPÍTULO AUDIOVISUAL · SECUENCIA NARRATIVA';if(!hasEmbeddedVideo){currentStory=+b.dataset.story;scene=0;renderScene()}q('story').showModal()}));
+document.querySelectorAll('[data-story]').forEach(b=>b.addEventListener('click',()=>{stopAuto();const isPsychologist=b.dataset.story==='0',isReportageTwo=b.dataset.story==='1',hasEmbeddedVideo=isPsychologist||isReportageTwo;q('psychologist-video').hidden=!isPsychologist;q('reportage-two-video').hidden=!isReportageTwo;q('stage').hidden=hasEmbeddedVideo;q('story-controls').hidden=hasEmbeddedVideo;q('story-note').hidden=hasEmbeddedVideo;q('story-heading').hidden=isReportageTwo;q('story-heading').textContent=isPsychologist||isReportageTwo?'':'CAPÍTULO AUDIOVISUAL · SECUENCIA NARRATIVA';if(!hasEmbeddedVideo){currentStory=+b.dataset.story;scene=0;renderScene()}q('story').showModal()}));
 q('prev').onclick=()=>{stopAuto();scene=Math.max(0,scene-1);renderScene()};q('next').onclick=()=>{stopAuto();scene=Math.min(2,scene+1);renderScene()};q('auto').onclick=()=>{if(auto){stopAuto();return}if(paused){paused=false;setMotion()}scene=0;renderScene();q('auto').textContent='Pausar secuencia';auto=setInterval(()=>{if(scene===2){stopAuto();return}scene++;renderScene()},2300)};
 q('story').querySelector('.close').onclick=()=>q('story').close();q('story').onclose=()=>{stopAuto();q('psychologist-video').hidden=true;q('stage').hidden=false;q('story-controls').hidden=false;q('story-note').hidden=false};
 setMotion();
