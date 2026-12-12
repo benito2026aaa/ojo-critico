@@ -3169,8 +3169,13 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
    const p=document.createElement("p");p.textContent=analyses[index];copy.appendChild(p);analysis.appendChild(copy);output.push(analysis);
   });
   if(cards[7]){
-   const mapWrap=document.createElement("div");mapWrap.className="map-unit";mapWrap.appendChild(cards[7]);
-   if(after[7]){after[7].innerHTML='<p>El mapa permite observar cómo se distribuyen territorialmente los reportes entre las UGEL. Las cifras más altas se registran en las UGEL 03, 07 y 02, pero estos volúmenes absolutos no indican por sí solos dónde existe mayor riesgo: también dependen de la cantidad de estudiantes y escuelas de cada jurisdicción. La lectura territorial debe servir para orientar preguntas y recursos, no para etiquetar distritos o comunidades.</p>';mapWrap.appendChild(after[7]);}
+   const mapWrap=document.createElement("div");mapWrap.className="map-unit";
+   mapWrap.appendChild(cards[7]);
+   if(after[7]){
+    after[7].innerHTML='<h3>Las diferencias territoriales también importan</h3><p>La distribución de reportes no es homogénea entre las UGEL. La UGEL 03 reúne 1.437 registros y la UGEL 07, 1.340; juntas concentran cerca de cuatro de cada diez reportes de Lima Metropolitana. La UGEL 02 también presenta un volumen importante, con 1.141. Estas cifras permiten identificar dónde se acumulan más alertas y plantear preguntas sobre la capacidad de prevención, atención y seguimiento de cada jurisdicción. Sin embargo, no equivalen por sí solas a una mayor prevalencia de violencia: para establecer comparaciones justas es necesario considerar cuántos estudiantes y centros educativos atiende cada UGEL. El mapa orienta la mirada, pero no debe convertirse en una etiqueta para los territorios.</p>';
+    after[7].classList.add("map-analysis");
+    mapWrap.appendChild(after[7]);
+   }
    output.push(mapWrap);
   }
   root.replaceChildren(...output);root.dataset.editorialRowsReady="1";
@@ -3315,5 +3320,29 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 /* El análisis del nivel educativo también debe ocupar todo el ancho del bloque Datos */
 #datos>.wrap>.report-copy{display:block!important;width:100%!important;max-width:none!important;margin:24px 0 30px!important;padding:0 8px!important;box-sizing:border-box!important}
 #datos>.wrap>.report-copy p{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
+
+/* Mapa y análisis en dos columnas equilibradas */
+#datos #dataExplorer #content>.map-unit{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:start!important;
+ gap:28px!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin:30px 0 0!important;
+ box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.map-unit>#g7{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;grid-column:auto!important;box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.map-unit>.map-analysis{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:18px 8px!important;box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.map-unit>.map-analysis p{max-width:none!important;width:100%!important}
+@media(max-width:760px){
+ #datos #dataExplorer #content>.map-unit{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+}
 </style>
 </body></html>
