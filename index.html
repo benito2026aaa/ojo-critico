@@ -3220,5 +3220,33 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
     padding-right:var(--page-gutter,0px)!important;
   }
 }
+
+/* Datos: presentar todos los gráficos en una sola columna */
+#datos #dataExplorer #content>.chart-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  gap:24px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  justify-content:stretch!important;
+  box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.chart-grid>.chart-unit{
+  grid-column:1!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#datos #dataExplorer #content>.chart-grid>.chart-unit>.card{
+  width:100%!important;
+  max-width:none!important;
+}
+#datos #dataExplorer #content>.map-unit{
+  width:100%!important;
+  max-width:none!important;
+}
 </style>
 </body></html>
