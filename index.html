@@ -3248,5 +3248,46 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
   width:100%!important;
   max-width:none!important;
 }
+
+/* Corrección definitiva: eliminar límites heredados que estrechan la sección Datos */
+#datos>.wrap{
+  width:100%!important;
+  max-width:none!important;
+}
+#datos #dataExplorer{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#datos #dataExplorer #content{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#datos #dataExplorer #content>.chart-grid{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  justify-content:stretch!important;
+  justify-items:stretch!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.chart-grid>.chart-unit,
+#datos #dataExplorer #content>.chart-grid>.chart-unit>.card,
+#datos #dataExplorer #content>.map-unit,
+#datos #dataExplorer #content>.map-unit>.card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
 </style>
 </body></html>
