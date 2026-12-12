@@ -3192,42 +3192,32 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 </script>
 
 <style id="data-section-width-match">
-/* Igualar el ancho exterior de Datos al de las demás secciones (.wrap) */
+/* Igualar Datos al mismo contenedor y márgenes laterales que las demás secciones */
 #datos>.wrap{
   display:block!important;
   width:100%!important;
   max-width:1250px!important;
   margin-left:auto!important;
   margin-right:auto!important;
-  padding-left:40px!important;
-  padding-right:40px!important;
+  padding-left:var(--page-gutter,0px)!important;
+  padding-right:var(--page-gutter,0px)!important;
   box-sizing:border-box!important;
 }
-#datos #dataExplorer{
-  display:block!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-}
-#datos #dataExplorer #content{
+#datos #dataExplorer,
+#datos #dataExplorer #content,
+#datos #dataExplorer #content>.chart-grid{
   width:100%!important;
   max-width:none!important;
   margin-left:0!important;
   margin-right:0!important;
   box-sizing:border-box!important;
 }
-#datos #dataExplorer #content>.chart-grid{
-  width:100%!important;
-  max-width:none!important;
-  box-sizing:border-box!important;
-}
 @media(max-width:800px){
   #datos>.wrap{
     width:100%!important;
     max-width:100%!important;
-    padding-left:22px!important;
-    padding-right:22px!important;
+    padding-left:var(--page-gutter,0px)!important;
+    padding-right:var(--page-gutter,0px)!important;
   }
 }
 </style>
