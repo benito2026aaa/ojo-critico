@@ -3142,11 +3142,155 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
 #datos .section-top h2:after{content:none!important;display:none!important}
 </style>
 
+<script id="organize-data-charts-two-columns">
+(function(){
+  function arrangeDataCharts(){
+    const root=document.querySelector('#datos #dataExplorer #content');
+    if(!root || root.dataset.twoColumnReady==='1') return;
+    const originalNodes=Array.from(root.children);
+    const intro=originalNodes.find(node=>node.classList.contains('report-copy'));
+    const grid=document.createElement('div');
+    grid.className='chart-grid';
+    const mapUnit=document.createElement('div');
+    mapUnit.className='map-unit';
 
+    for(let number=1;number<=6;number++){
+      const card=originalNodes.find(node=>node.id==='g'+number);
+      if(!card) continue;
+      const index=originalNodes.indexOf(card);
+      const analysis=originalNodes[index+1] && originalNodes[index+1].classList.contains('report-copy')
+        ? originalNodes[index+1] : null;
+      const unit=document.createElement('div');
+      unit.className='chart-unit';
+      unit.appendChild(card);
+      if(analysis) unit.appendChild(analysis);
+      grid.appendChild(unit);
+    }
 
+    const map=originalNodes.find(node=>node.id==='g7');
+    if(map){
+      const index=originalNodes.indexOf(map);
+      const analysis=originalNodes[index+1] && originalNodes[index+1].classList.contains('report-copy')
+        ? originalNodes[index+1] : null;
+      mapUnit.appendChild(map);
+      if(analysis) mapUnit.appendChild(analysis);
+    }
 
-<style id="data-editorial-layout">
-/* Estructura de reportaje: introducción, pares de gráficos y análisis */
+    root.replaceChildren();
+    if(intro) root.appendChild(intro);
+    root.appendChild(grid);
+    if(map) root.appendChild(mapUnit);
+    root.dataset.twoColumnReady='1';
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',arrangeDataCharts,{once:true});
+  }else{
+    arrangeDataCharts();
+  }
+})();
+</script>
+
+<style id="data-section-width-match">
+/* Igualar Datos al mismo contenedor y márgenes laterales que las demás secciones */
+#datos>.wrap{
+  display:block!important;
+  width:100%!important;
+  max-width:1250px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:var(--page-gutter,0px)!important;
+  padding-right:var(--page-gutter,0px)!important;
+  box-sizing:border-box!important;
+}
+#datos #dataExplorer,
+#datos #dataExplorer #content,
+#datos #dataExplorer #content>.chart-grid{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:800px){
+  #datos>.wrap{
+    width:100%!important;
+    max-width:100%!important;
+    padding-left:var(--page-gutter,0px)!important;
+    padding-right:var(--page-gutter,0px)!important;
+  }
+}
+
+/* Datos: presentar todos los gráficos en una sola columna */
+#datos #dataExplorer #content>.chart-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  gap:24px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  justify-content:stretch!important;
+  box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.chart-grid>.chart-unit{
+  grid-column:1!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+#datos #dataExplorer #content>.chart-grid>.chart-unit>.card{
+  width:100%!important;
+  max-width:none!important;
+}
+#datos #dataExplorer #content>.map-unit{
+  width:100%!important;
+  max-width:none!important;
+}
+
+/* Corrección definitiva: eliminar límites heredados que estrechan la sección Datos */
+#datos>.wrap{
+  width:100%!important;
+  max-width:none!important;
+}
+#datos #dataExplorer{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#datos #dataExplorer #content{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#datos #dataExplorer #content>.chart-grid{
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  justify-content:stretch!important;
+  justify-items:stretch!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+#datos #dataExplorer #content>.chart-grid>.chart-unit,
+#datos #dataExplorer #content>.chart-grid>.chart-unit>.card,
+#datos #dataExplorer #content>.map-unit,
+#datos #dataExplorer #content>.map-unit>.card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+
+/* Igualar los márgenes laterales de Datos a los contenedores del resto de secciones */
 #datos>.wrap{
   width:100%!important;
   max-width:1250px!important;
@@ -3156,118 +3300,13 @@ body .case-context{padding-top:20px!important;padding-bottom:22px!important}
   padding-right:var(--page-gutter,0px)!important;
   box-sizing:border-box!important;
 }
-#datos #dataExplorer,#datos #dataExplorer #content{
-  display:block!important;
+#datos #dataExplorer,
+#datos #dataExplorer #content{
   width:100%!important;
   max-width:100%!important;
-  margin:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
   box-sizing:border-box!important;
-}
-#datos #dataExplorer #content>.report-copy{
-  width:100%!important;
-  max-width:100%!important;
-  margin:24px 0 30px!important;
-  box-sizing:border-box!important;
-}
-#datos .data-editorial-group{
-  display:block!important;
-  width:100%!important;
-  margin:30px 0 38px!important;
-}
-#datos .data-editorial-pair{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:24px!important;
-  align-items:stretch!important;
-  width:100%!important;
-  max-width:100%!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-}
-#datos .data-editorial-pair>.card{
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-}
-#datos .data-editorial-analysis{
-  width:100%!important;
-  max-width:100%!important;
-  margin:24px 0 0!important;
-}
-#datos .data-editorial-analysis>.report-copy{
-  width:100%!important;
-  max-width:100%!important;
-  margin:0 0 16px!important;
-  box-sizing:border-box!important;
-}
-#datos .data-editorial-map{
-  width:100%!important;
-  max-width:100%!important;
-  margin:36px 0 0!important;
-}
-#datos .data-editorial-map>.card{
-  width:100%!important;
-  max-width:100%!important;
-  margin:0!important;
-}
-@media(max-width:850px){
-  #datos .data-editorial-pair{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
-  #datos .data-editorial-group{margin:24px 0 30px!important}
 }
 </style>
-<script id="organize-data-charts-editorial-flow">
-(function(){
-  function arrangeDataCharts(){
-    const root=document.querySelector('#datos #dataExplorer #content');
-    if(!root || root.dataset.editorialFlowReady==='1') return;
-    const nodes=Array.from(root.children);
-    const intro=nodes.find(n=>n.classList.contains('report-copy'));
-    const cards={};
-    for(let i=1;i<=7;i++) cards[i]=nodes.find(n=>n.id==='g'+i);
-    const after={};
-    for(let i=1;i<=7;i++){
-      const card=cards[i];
-      if(!card) continue;
-      const index=nodes.indexOf(card);
-      const next=nodes[index+1];
-      if(next && next.classList.contains('report-copy')) after[i]=next;
-    }
-    const output=[];
-    if(intro) output.push(intro);
-    [[1,2],[3,4],[5,6]].forEach(function(pair){
-      const group=document.createElement('div');
-      group.className='data-editorial-group';
-      const charts=document.createElement('div');
-      charts.className='data-editorial-pair';
-      pair.forEach(function(n){
-        if(cards[n]) charts.appendChild(cards[n]);
-      });
-      group.appendChild(charts);
-      const analysis=document.createElement('div');
-      analysis.className='data-editorial-analysis';
-      pair.forEach(function(n){
-        if(after[n]) analysis.appendChild(after[n]);
-      });
-      if(analysis.children.length) group.appendChild(analysis);
-      output.push(group);
-    });
-    if(cards[7]){
-      const mapGroup=document.createElement('div');
-      mapGroup.className='data-editorial-map';
-      mapGroup.appendChild(cards[7]);
-      if(after[7]) mapGroup.appendChild(after[7]);
-      output.push(mapGroup);
-    }
-    root.replaceChildren(...output);
-    root.dataset.editorialFlowReady='1';
-  }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',arrangeDataCharts,{once:true});
-  }else{
-    arrangeDataCharts();
-  }
-})();
-</script>
 </body></html>
